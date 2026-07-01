@@ -1,12 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { newsApi } from '../services/api';
 
-const defaultNews = [
-  { id: 1, title: 'CÔNG BỐ HỌC BỔNG TINH HOA ELITE PROGRAM 2026', category: 'Admissions', date: '18/06/2026', status: 'Published', thumbnail: 'https://vgs.edu.vn/api/media/file/VGS.KV.Ho%CC%A3cBo%CC%82%CC%89ng.Option1-4.png?2026-06-01T13%3A05%3A46.899Z', titleColor: '#000', titleStyle: { bold: true, uppercase: true } },
-  { id: 2, title: 'VGS MỞ RỘNG KẾT NỐI TOÀN CẦU CÙNG KLOOK: MANG NGÀNH DU LỊCH SỐ VÀ AI ĐẾN GẦN HƠN VỚI SINH VIÊN', category: 'Academics', date: '17/06/2026', status: 'Published', thumbnail: 'https://vgs.edu.vn/api/media/file/Screenshot%202026-06-17%20at%2021.17.19.png?2026-06-17T14%3A17%3A40.069Z', titleColor: '#000', titleStyle: { bold: true, uppercase: true } },
-  { id: 3, title: 'Tổng Lãnh sự quán Việt Nam tại Thượng Hải và đoàn giảng viên, sinh viên Trường Đại học Văn Lang thăm Đại học Giao thông Thượng Hải', category: 'Events', date: '16/06/2026', status: 'Published', thumbnail: 'https://vgs.edu.vn/api/media/file/20260611100700-DSC03152_5035603079-4695355422%20(1).jpg?2026-06-18T09%3A01%3A11.042Z', titleColor: '#000', titleStyle: { bold: false, uppercase: false } },
-];
-
 const NewsEventsBlock = ({ onNavigateNews }) => {
   const [newsList, setNewsList] = useState([]);
 
@@ -20,8 +14,6 @@ const NewsEventsBlock = ({ onNavigateNews }) => {
     .sort((a, b) => b.id - a.id)
     .slice(0, 3);
 
-  const displayNews = publishedNews.length > 0 ? publishedNews : defaultNews;
-
   return (
     <>
       <section className="pt-5 pb-15" id="section-news-events">
@@ -30,7 +22,7 @@ const NewsEventsBlock = ({ onNavigateNews }) => {
             TIN TỨC &amp; SỰ KIỆN
           </p>
           <div className="mx-auto flex flex-col lg:flex-row gap-8 items-center">
-            {displayNews.map((news) => (
+            {publishedNews.map((news) => (
               <a
                 key={news.id}
                 onClick={(e) => {

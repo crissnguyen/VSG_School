@@ -4,13 +4,6 @@ import FooterBlock from "../../components/FooterBlock";
 import { newsApi } from '../../services/api';
 import NewsContent from "./NewsContent";
 
-// Same default data as AdminNewsManagement — single source of truth
-const DEFAULT_NEWS = [
-  { id: 1, title: 'CÔNG BỐ HỌC BỔNG TINH HOA ELITE PROGRAM 2026', category: 'Admissions', date: '18/06/2026', status: 'Published', thumbnail: 'https://vgs.edu.vn/api/media/file/VGS.KV.Ho%CC%A3cBo%CC%82%CC%89ng.Option1-4.png?2026-06-01T13%3A05%3A46.899Z', titleColor: '#000', titleStyle: { bold: true, uppercase: true }, content: '' },
-  { id: 2, title: 'VGS MỞ RỘNG KẾT NỐI TOÀN CẦU CÙNG KLOOK: MANG NGÀNH DU LỊCH SỐ VÀ AI ĐẾN GẦN HƠN VỚI SINH VIÊN', category: 'Academics', date: '17/06/2026', status: 'Published', thumbnail: 'https://vgs.edu.vn/api/media/file/Screenshot%202026-06-17%20at%2021.17.19.png?2026-06-17T14%3A17%3A40.069Z', titleColor: '#000', titleStyle: { bold: true, uppercase: true }, content: '' },
-  { id: 3, title: 'Tổng Lãnh sự quán Việt Nam tại Thượng Hải và đoàn giảng viên, sinh viên Trường Đại học Văn Lang thăm Đại học Giao thông Thượng Hải', category: 'Events', date: '16/06/2026', status: 'Published', thumbnail: 'https://vgs.edu.vn/api/media/file/20260611100700-DSC03152_5035603079-4695355422%20(1).jpg?2026-06-18T09%3A01%3A11.042Z', titleColor: '#000', titleStyle: { bold: false, uppercase: false }, content: '' },
-];
-
 const NewsPage = ({ onNavigateHome }) => {
   const [newsList, setNewsList] = useState([]);
   const [selectedNews, setSelectedNews] = useState(null);
@@ -24,8 +17,6 @@ const NewsPage = ({ onNavigateHome }) => {
   const publishedNews = [...newsList]
     .filter(n => n.status !== 'Draft')
     .sort((a, b) => b.id - a.id);
-
-  const displayNews = publishedNews.length > 0 ? publishedNews : DEFAULT_NEWS;
 
   return (
     <div className="vgs-page">
@@ -211,7 +202,7 @@ const NewsPage = ({ onNavigateHome }) => {
             <section className="py-12 lg:py-20">
               <div className="container mx-auto max-w-7xl px-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {displayNews.map((news) => (
+                  {publishedNews.map((news) => (
                     <a
                       key={news.id}
                       href="#"

@@ -1,0 +1,155 @@
+{
+  "news": [
+    {
+      "id": 3,
+      "title": "Đoàn giảng viên, sinh viên Trường Đại học Văn Lang thăm ĐH Thượng Hải",
+      "category": "Events",
+      "date": "16/06/2026",
+      "status": "Published",
+      "content": "",
+      "thumbnail": "https://vgs.edu.vn/api/media/file/20260611100700-DSC03152_5035603079-4695355422%20(1).jpg?2026-06-18T09%3A01%3A11.042Z",
+      "titleColor": "#000000",
+      "titleStyle": {
+        "bold": false,
+        "italic": false,
+        "uppercase": false
+      }
+    },
+    {
+      "id": 2,
+      "title": "VGS MỞ RỘNG KẾT NỐI TOÀN CẦU CÙNG KLOOK",
+      "category": "Academics",
+      "date": "17/06/2026",
+      "status": "Published",
+      "content": "<span style=\"color: rgb(249, 115, 22); font-weight: bold; font-size: x-large;\">test</span>",
+      "thumbnail": "https://vgs.edu.vn/api/media/file/Screenshot%202026-06-17%20at%2021.17.19.png?2026-06-17T14%3A17%3A40.069Z",
+      "titleColor": "#000000",
+      "titleStyle": {
+        "bold": true,
+        "italic": false,
+        "uppercase": true
+      }
+    },
+    {
+      "id": 1,
+      "title": "CÔNG BỐ HỌC BỔNG TINH HOA ELITE PROGRAM 2026",
+      "category": "Admissions",
+      "date": "18/06/2026",
+      "status": "Published",
+      "content": "",
+      "thumbnail": "https://vgs.edu.vn/api/media/file/VGS.KV.Ho%CC%A3cBo%CC%82%CC%89ng.Option1-4.png?2026-06-01T13%3A05%3A46.899Z",
+      "titleColor": "#000000",
+      "titleStyle": {
+        "bold": true,
+        "italic": false,
+        "uppercase": true
+      }
+    }
+  ],
+  "courses": [
+    {
+      "id": "GSP",
+      "title": "Global Standard Program",
+      "duration": "4 năm",
+      "students": 450,
+      "status": "Active",
+      "coverImage": ""
+    },
+    {
+      "id": "GEP",
+      "title": "Global Elite Program",
+      "duration": "3.5 năm",
+      "students": 180,
+      "status": "Active",
+      "coverImage": ""
+    },
+    {
+      "id": "VHP",
+      "title": "VGS Honors Program",
+      "duration": "3 năm",
+      "students": 85,
+      "status": "Admissions Open",
+      "coverImage": ""
+    }
+  ],
+  "candidates": [
+    {
+      "id": "HS2026001",
+      "name": "Nguyễn Văn A",
+      "program": "Global Standard",
+      "gpa": "8.5",
+      "ielts": "6.5",
+      "status": "Approved",
+      "email": "",
+      "phone": "",
+      "date": "01/06/2026"
+    },
+    {
+      "id": "HS2026002",
+      "name": "Trần Thị B",
+      "program": "Global Elite",
+      "gpa": "9.2",
+      "ielts": "7.5",
+      "status": "Approved",
+      "email": "",
+      "phone": "",
+      "date": "02/06/2026"
+    },
+    {
+      "id": "HS2026003",
+      "name": "Lê Văn C",
+      "program": "VGS Honors",
+      "gpa": "7.8",
+      "ielts": "6.0",
+      "status": "Rejected",
+      "email": "",
+      "phone": "",
+      "date": "03/06/2026"
+    },
+    {
+      "id": "HS2026004",
+      "name": "Phạm Thị D",
+      "program": "Global Standard",
+      "gpa": "8.0",
+      "ielts": "6.5",
+      "status": "Pending",
+      "email": "",
+      "phone": "",
+      "date": "04/06/2026"
+    },
+    {
+      "id": "HS2026005",
+      "name": "Hoàng Văn E",
+      "program": "Global Elite",
+      "gpa": "9.0",
+      "ielts": "7.0",
+      "status": "Pending",
+      "email": "",
+      "phone": "",
+      "date": "05/06/2026"
+    }
+  ],
+  "uiImages": [
+    {
+      "id": 1,
+      "name": "hero-banner-1.jpg",
+      "size": "2.4 MB",
+      "type": "Hero Banner",
+      "url": "https://vgs.edu.vn/api/media/file/VGS.KV.Ho%CC%A3cBo%CC%82%CC%89ng.Option1-4.png?2026-06-01T13%3A05%3A46.899Z"
+    },
+    {
+      "id": 2,
+      "name": "about-us-thumb.png",
+      "size": "1.1 MB",
+      "type": "Section Image",
+      "url": "https://vgs.edu.vn/api/media/file/news-slider-1.jpg?2026-03-08T12%3A43%3A18.154Z"
+    },
+    {
+      "id": 3,
+      "name": "logo-red.svg",
+      "size": "0.1 MB",
+      "type": "Logo",
+      "url": "/logo-red.svg"
+    }
+  ]
+}

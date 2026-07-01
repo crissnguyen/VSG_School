@@ -1,0 +1,332 @@
+openapi: 3.0.0
+info:
+  title: VGS Admin API
+  description: API Backend Test cho các chức năng quản trị VGS (Tin tức, Khóa học, Thí sinh, UI)
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/api
+    description: Local Dev Server
+
+tags:
+  - name: News
+    description: Quản lý Tin tức & Sự kiện
+  - name: Courses
+    description: Quản lý Khóa học & Chương trình
+  - name: Candidates
+    description: Quản lý Thí sinh & Hồ sơ
+  - name: UIManagement
+    description: Quản lý Hình ảnh Giao diện
+
+paths:
+  # ==========================================
+  # NEWS API
+  # ==========================================
+  /news:
+    get:
+      tags: [News]
+      summary: Lấy danh sách tin tức
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/News'
+    post:
+      tags: [News]
+      summary: Đăng bài viết mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/News'
+
+  /news/{id}:
+    put:
+      tags: [News]
+      summary: Cập nhật bài viết
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsInput'
+      responses:
+        '200':
+          description: Updated
+    delete:
+      tags: [News]
+      summary: Xóa bài viết
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Deleted
+
+  # ==========================================
+  # COURSES API
+  # ==========================================
+  /courses:
+    get:
+      tags: [Courses]
+      summary: Lấy danh sách khóa học
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Course'
+    post:
+      tags: [Courses]
+      summary: Thêm khóa học mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+      responses:
+        '201':
+          description: Created
+
+  /courses/{id}:
+    put:
+      tags: [Courses]
+      summary: Cập nhật khóa học
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Course'
+      responses:
+        '200':
+          description: Updated
+    delete:
+      tags: [Courses]
+      summary: Xóa khóa học
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Deleted
+
+  # ==========================================
+  # CANDIDATES API
+  # ==========================================
+  /candidates:
+    get:
+      tags: [Candidates]
+      summary: Lấy danh sách hồ sơ thí sinh
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Candidate'
+
+  /candidates/{id}/status:
+    put:
+      tags: [Candidates]
+      summary: Cập nhật trạng thái duyệt/từ chối
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [Approved, Pending, Rejected]
+      responses:
+        '200':
+          description: Status Updated
+
+  /candidates/{id}:
+    delete:
+      tags: [Candidates]
+      summary: Xóa hồ sơ
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Deleted
+
+  # ==========================================
+  # UI IMAGES API
+  # ==========================================
+  /ui-images:
+    get:
+      tags: [UIManagement]
+      summary: Lấy danh sách hình ảnh giao diện
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UIImage'
+    post:
+      tags: [UIManagement]
+      summary: Thêm hình ảnh mới
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UIImageInput'
+      responses:
+        '201':
+          description: Created
+
+  /ui-images/{id}:
+    delete:
+      tags: [UIManagement]
+      summary: Xóa hình ảnh
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Deleted
+
+components:
+  schemas:
+    News:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        date:
+          type: string
+        status:
+          type: string
+        content:
+          type: string
+        thumbnail:
+          type: string
+    NewsInput:
+      type: object
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+        status:
+          type: string
+        content:
+          type: string
+        thumbnail:
+          type: string
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        duration:
+          type: string
+        students:
+          type: integer
+        status:
+          type: string
+        coverImage:
+          type: string
+
+    Candidate:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        program:
+          type: string
+        gpa:
+          type: string
+        ielts:
+          type: string
+        status:
+          type: string
+
+    UIImage:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        size:
+          type: string
+        type:
+          type: string
+        url:
+          type: string
+          
+    UIImageInput:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        url:
+          type: string

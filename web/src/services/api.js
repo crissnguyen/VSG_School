@@ -3,7 +3,7 @@
 // Gọi backend Express. Nếu backend offline → fallback về localStorage
 // =============================================
 
-const BASE = import.meta.env.VITE_API_URL || '/api'; // Use env variable in prod, fallback to proxy in dev
+const BASE = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://vsg-school.onrender.com/api' : '/api');
 
 // Helper: check if backend is reachable
 let _backendOnline = null;

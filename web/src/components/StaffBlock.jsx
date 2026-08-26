@@ -1,9 +1,11 @@
 import React, { useEffect, useRef } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const StaffBlock = () => {
+  const { lang } = useLanguage();
   return (
     <>
-      <section className="relative bg-vgs-light-gray " id="section-staff-learning">
+      <section className="relative bg-vgs-light-gray py-20 lg:py-32 xl:py-40" id="section-staff-learning">
         <div className="lg:hidden flex flex-col">
           <div className="relative w-full aspect-[16/9]">
             <div>
@@ -16,7 +18,7 @@ const StaffBlock = () => {
                   decoding="async"
                   data-nimg="1"
                   className="object-cover w-full h-full"
-                  sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                  sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                   src="https://vgs.edu.vn/api/media/file/staff-hero.jpg?2026-03-15T02%3A35%3A18.430Z"
                 />
               </picture>
@@ -24,15 +26,13 @@ const StaffBlock = () => {
           </div>
           <div className="flex flex-col gap-6 items-center text-center px-6 py-10">
             <p className="font-vlg-sans text-[20px] leading-6 tracking-[0px] text-vgs-text-dark">
-              HỌC TẬP TRONG PHÒNG THÍ NGHIỆM
+              {lang === 'VI' ? 'HỌC TẬP TRONG PHÒNG THÍ NGHIỆM' : 'LEARNING IN THE LABORATORY'}
             </p>
             <h2 className="font-vlg-sans font-medium text-[28px] leading-[34px] tracking-[-0.2px] text-vgs-darker-red whitespace-pre-line">
-              Trái tim của VGS là Trung tâm Tác động Toàn cầu &amp; Đổi mới Sáng tạo.
+              {lang === 'VI' ? 'Trái tim của VGS là Trung tâm Tác động Toàn cầu & Đổi mới Sáng tạo.' : 'The heart of VGS is the Center for Global Impact & Innovation.'}
             </h2>
             <p className="font-vlg-grotesk text-[14px] leading-5 tracking-[0.2px] text-black max-w-[406px]">
-              Một không gian liên ngành nơi sinh viên tạo mẫu giải pháp thực tế cho các thách thức
-              thực tiễn. Ý tưởng không chỉ được đánh giá theo lý thuyết — mà còn theo tính khả thi,
-              khả năng thực thi và tác động.
+              {lang === 'VI' ? 'Một không gian liên ngành nơi sinh viên tạo mẫu giải pháp thực tế cho các thách thức thực tiễn. Ý tưởng không chỉ được đánh giá theo lý thuyết — mà còn theo tính khả thi, khả năng thực thi và tác động.' : 'An interdisciplinary space where students prototype practical solutions to real-world challenges. Ideas are evaluated not just in theory — but also by feasibility, executability, and impact.'}
             </p>
           </div>
           <div className="px-6 pb-10">
@@ -57,14 +57,14 @@ const StaffBlock = () => {
                           decoding="async"
                           data-nimg="1"
                           className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                          sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                          sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                           src="https://vgs.edu.vn/api/media/file/staff-gallery-1.jpg?2026-03-08T12%3A44%3A19.061Z"
                         />
                       </picture>
                     </div>
                     <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                       <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                        Cơ sở vật chất đạt chuẩn Quốc Tế
+                        {lang === 'VI' ? 'Cơ sở vật chất đạt chuẩn Quốc Tế' : 'International standard facilities'}
                       </p>
                     </div>
                   </div>
@@ -81,14 +81,14 @@ const StaffBlock = () => {
                           decoding="async"
                           data-nimg="1"
                           className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                          sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                          sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                           src="https://vgs.edu.vn/api/media/file/staff-gallery-2.jpg?2026-03-08T12%3A44%3A20.879Z"
                         />
                       </picture>
                     </div>
                     <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                       <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                        Thực hiện các dự án gắn liền với hoạt động thực tiễn của doanh nghiệp
+                        {lang === 'VI' ? 'Thực hiện các dự án gắn liền với hoạt động thực tiễn của doanh nghiệp' : 'Implement projects associated with practical business activities'}
                       </p>
                     </div>
                   </div>
@@ -105,14 +105,14 @@ const StaffBlock = () => {
                           decoding="async"
                           data-nimg="1"
                           className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                          sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                          sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                           src="https://vgs.edu.vn/api/media/file/staff-gallery-3.png?2026-03-08T13%3A00%3A05.096Z"
                         />
                       </picture>
                     </div>
                     <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                       <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                        Thực hành chuyên môn cùng với Giảng Viên{" "}
+                        {lang === 'VI' ? 'Thực hành chuyên môn cùng với Giảng Viên' : 'Professional practice with Instructors'}
                       </p>
                     </div>
                   </div>
@@ -129,14 +129,14 @@ const StaffBlock = () => {
                           decoding="async"
                           data-nimg="1"
                           className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                          sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                          sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                           src="https://vgs.edu.vn/api/media/file/staff-gallery-5.jpg?2026-03-08T12%3A44%3A26.380Z"
                         />
                       </picture>
                     </div>
                     <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                       <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                        Tham gia các hội thảo chuyên môn hằng năm
+                        {lang === 'VI' ? 'Tham gia các hội thảo chuyên môn hằng năm' : 'Participate in annual specialized workshops'}
                       </p>
                     </div>
                   </div>
@@ -153,14 +153,14 @@ const StaffBlock = () => {
                           decoding="async"
                           data-nimg="1"
                           className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                          sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                          sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                           src="https://vgs.edu.vn/api/media/file/staff-gallery-4.jpg?2026-03-08T12%3A44%3A24.582Z"
                         />
                       </picture>
                     </div>
                     <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                       <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                        Làm việc liên ngành, Tham gia dự án thực tế từ doanh nghiệp
+                        {lang === 'VI' ? 'Làm việc liên ngành, Tham gia dự án thực tế từ doanh nghiệp' : 'Interdisciplinary work, Participate in real projects from enterprises'}
                       </p>
                     </div>
                   </div>
@@ -186,7 +186,7 @@ const StaffBlock = () => {
                     decoding="async"
                     data-nimg="1"
                     className="object-cover w-full h-full"
-                    sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                    sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                     src="https://vgs.edu.vn/api/media/file/staff-hero.jpg?2026-03-15T02%3A35%3A18.430Z"
                   />
                 </picture>
@@ -195,16 +195,14 @@ const StaffBlock = () => {
             <div className="absolute flex flex-col gap-6 items-center text-center left-[29.65%] top-[46.86%] w-[40.7%]">
               <div className="flex flex-col gap-0.5 items-center">
                 <p className="font-vlg-sans text-[20px] leading-6 tracking-[0px] text-vgs-text-dark">
-                  HỌC TẬP TRONG PHÒNG THÍ NGHIỆM
+                  {lang === 'VI' ? 'HỌC TẬP TRONG PHÒNG THÍ NGHIỆM' : 'LEARNING IN THE LABORATORY'}
                 </p>
                 <h2 className="font-vlg-sans font-medium text-[32px] leading-[38px] tracking-[-0.2px] text-vgs-darker-red whitespace-pre-line">
-                  Trái tim của VGS là Trung tâm Tác động Toàn cầu &amp; Đổi mới Sáng tạo.
+                  {lang === 'VI' ? 'Trái tim của VGS là Trung tâm Tác động Toàn cầu & Đổi mới Sáng tạo.' : 'The heart of VGS is the Center for Global Impact & Innovation.'}
                 </h2>
               </div>
               <p className="font-vlg-grotesk text-[14px] leading-5 tracking-[0.2px] text-black max-w-[406px]">
-                Một không gian liên ngành nơi sinh viên tạo mẫu giải pháp thực tế cho các thách thức
-                thực tiễn. Ý tưởng không chỉ được đánh giá theo lý thuyết — mà còn theo tính khả
-                thi, khả năng thực thi và tác động.
+                {lang === 'VI' ? 'Một không gian liên ngành nơi sinh viên tạo mẫu giải pháp thực tế cho các thách thức thực tiễn. Ý tưởng không chỉ được đánh giá theo lý thuyết — mà còn theo tính khả thi, khả năng thực thi và tác động.' : 'An interdisciplinary space where students prototype practical solutions to real-world challenges. Ideas are evaluated not just in theory — but also by feasibility, executability, and impact.'}
               </p>
             </div>
             <div
@@ -227,14 +225,14 @@ const StaffBlock = () => {
                       decoding="async"
                       data-nimg="1"
                       className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                      sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                       src="https://vgs.edu.vn/api/media/file/staff-gallery-1.jpg?2026-03-08T12%3A44%3A19.061Z"
                     />
                   </picture>
                 </div>
                 <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                   <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                    Cơ sở vật chất đạt chuẩn Quốc Tế
+                    {lang === 'VI' ? 'Cơ sở vật chất đạt chuẩn Quốc Tế' : 'International standard facilities'}
                   </p>
                 </div>
               </div>
@@ -259,14 +257,14 @@ const StaffBlock = () => {
                       decoding="async"
                       data-nimg="1"
                       className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                      sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                       src="https://vgs.edu.vn/api/media/file/staff-gallery-2.jpg?2026-03-08T12%3A44%3A20.879Z"
                     />
                   </picture>
                 </div>
                 <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                   <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                    Thực hiện các dự án gắn liền với hoạt động thực tiễn của doanh nghiệp
+                    {lang === 'VI' ? 'Thực hiện các dự án gắn liền với hoạt động thực tiễn của doanh nghiệp' : 'Implement projects associated with practical business activities'}
                   </p>
                 </div>
               </div>
@@ -291,14 +289,14 @@ const StaffBlock = () => {
                       decoding="async"
                       data-nimg="1"
                       className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                      sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                       src="https://vgs.edu.vn/api/media/file/staff-gallery-3.png?2026-03-08T13%3A00%3A05.096Z"
                     />
                   </picture>
                 </div>
                 <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                   <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                    Thực hành chuyên môn cùng với Giảng Viên{" "}
+                    {lang === 'VI' ? 'Thực hành chuyên môn cùng với Giảng Viên' : 'Professional practice with Instructors'}
                   </p>
                 </div>
               </div>
@@ -323,14 +321,14 @@ const StaffBlock = () => {
                       decoding="async"
                       data-nimg="1"
                       className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                      sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                       src="https://vgs.edu.vn/api/media/file/staff-gallery-5.jpg?2026-03-08T12%3A44%3A26.380Z"
                     />
                   </picture>
                 </div>
                 <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                   <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                    Tham gia các hội thảo chuyên môn hằng năm
+                    {lang === 'VI' ? 'Tham gia các hội thảo chuyên môn hằng năm' : 'Participate in annual specialized workshops'}
                   </p>
                 </div>
               </div>
@@ -355,14 +353,14 @@ const StaffBlock = () => {
                       decoding="async"
                       data-nimg="1"
                       className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-                      sizes="(max-width: 1920px) 3840w, (max-width: 1536px) 3072w, (max-width: 1280px) 2560w, (max-width: 1024px) 2048w, (max-width: 768px) 1536w, (max-width: 640px) 1280w"
+                      sizes="(max-width: 640px) 320px, (max-width: 1024px) 480px, 600px"
                       src="https://vgs.edu.vn/api/media/file/staff-gallery-4.jpg?2026-03-08T12%3A44%3A24.582Z"
                     />
                   </picture>
                 </div>
                 <div className="absolute -bottom-0.5 left-0 bg-[rgba(14,14,14,0.4)] px-3 py-1.5">
                   <p className="font-vlg-grotesk text-[14px] leading-normal tracking-[0.2px] text-white">
-                    Làm việc liên ngành, Tham gia dự án thực tế từ doanh nghiệp
+                    {lang === 'VI' ? 'Làm việc liên ngành, Tham gia dự án thực tế từ doanh nghiệp' : 'Interdisciplinary work, Participate in real projects from enterprises'}
                   </p>
                 </div>
               </div>

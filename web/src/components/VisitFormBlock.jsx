@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const VisitFormBlock = () => {
+  const { lang } = useLanguage();
   return (
     <>
       <section className="relative overflow-hidden flex items-center justify-center">
@@ -26,14 +28,13 @@ const VisitFormBlock = () => {
             src="https://vgs.edu.vn/visit-form-bg.png"
           />
         </div>
-        <div className="section-content container relative z-10 flex flex-col items-center gap-10 px-4 pt-[60px] pb-[96px] 2xl:py-24 lg:px-0">
+        <div className="section-content container relative z-10 flex flex-col items-center gap-10 px-4 lg:px-0" style={{ padding: "120px 0" }}>
           <div className="flex flex-col items-center gap-[2px] text-white text-center">
             <p className="font-vlg-sans text-base lg:text-[20px] leading-snug tracking-[0px]">
-              TRẢI NGHIỆM TRỰC TIẾP
+              {lang === 'VI' ? 'TRẢI NGHIỆM TRỰC TIẾP' : 'IN-PERSON EXPERIENCE'}
             </p>
             <h2 className="font-vlg-sans font-medium text-2xl md:text-[28px] lg:text-[32px] leading-tight tracking-[-0.2px] max-w-[684px]">
-              Tham gia các sự kiện sắp tới để khám phá cách bạn giải quyết thách thức thực tế và xây
-              dựng tương lai tại Van Lang Global School
+              {lang === 'VI' ? 'Tham gia các sự kiện sắp tới để khám phá cách bạn giải quyết thách thức thực tế và xây dựng tương lai tại Van Lang Global School' : 'Join upcoming events to discover how you can solve real-world challenges and build your future at Van Lang Global School'}
             </h2>
           </div>
           <div
@@ -44,7 +45,7 @@ const VisitFormBlock = () => {
             <div className="bg-vgs-bg-gray lg:w-[391px] lg:shrink-0 flex flex-col gap-5 lg:gap-8 overflow-clip ">
               <div className="pt-8 px-5 lg:px-10 ">
                 <p className="font-vlg-sans font-medium text-base lg:text-[24px] leading-snug tracking-[-0.15px] text-vgs-text-dark">
-                  Đăng ký tuyển sinh 2026
+                  {lang === 'VI' ? 'Đăng ký tuyển sinh 2026' : 'Admission Registration 2026'}
                 </p>
               </div>
               <div className="flex flex-col">
@@ -63,10 +64,10 @@ const VisitFormBlock = () => {
                     </div>
                   </div>
                   <p className="font-vlg-sans font-medium text-base lg:text-[24px] leading-snug tracking-[-0.15px] max-w-[311px] text-vgs-red">
-                    Nhận tư vấn
+                    {lang === 'VI' ? 'Nhận tư vấn' : 'Get Consultation'}
                   </p>
                   <p className="font-vlg-grotesk text-base lg:text-[18px] leading-normal tracking-[0.2px] text-vgs-text-dark mt-3 transition-all duration-300 overflow-hidden max-h-20 group-hover:max-h-20">
-                    Trải nghiệm theo Ngành và tham quan khuôn viên trường
+                    {lang === 'VI' ? 'Trải nghiệm theo Ngành và tham quan khuôn viên trường' : 'Experience by Major and campus tour'}
                   </p>
                 </button>
               </div>
@@ -97,7 +98,7 @@ const VisitFormBlock = () => {
               </div>
               <div className="visit-form relative z-10">
                 <h3 className="font-vlg-sans font-medium text-[24px] leading-[30px] tracking-[-0.15px] text-vgs-darker-red mb-6">
-                  Thông tin cá nhân
+                  {lang === 'VI' ? 'Thông tin cá nhân' : 'Personal Information'}
                 </h3>
                 <div className="container lg:max-w-[48rem]">
                   <div className="p-4 lg:p-6 border border-border rounded-[0.8rem]">
@@ -109,7 +110,7 @@ const VisitFormBlock = () => {
                               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                               htmlFor="Họ "
                             >
-                              Họ
+                              {lang === 'VI' ? 'Họ' : 'Last Name'}
                               <span className="required">
                                 * <span className="sr-only">(required)</span>
                               </span>
@@ -129,7 +130,7 @@ const VisitFormBlock = () => {
                               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                               htmlFor="Tên"
                             >
-                              Tên
+                              {lang === 'VI' ? 'Tên' : 'First Name'}
                               <span className="required">
                                 * <span className="sr-only">(required)</span>
                               </span>
@@ -149,7 +150,7 @@ const VisitFormBlock = () => {
                               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                               htmlFor="Số Điện Thoại"
                             >
-                              Số Điện Thoại
+                              {lang === 'VI' ? 'Số Điện Thoại' : 'Phone Number'}
                               <span className="required">
                                 * <span className="sr-only">(required)</span>
                               </span>
@@ -189,7 +190,7 @@ const VisitFormBlock = () => {
                               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                               htmlFor="Địa chỉ"
                             >
-                              Địa chỉ
+                              {lang === 'VI' ? 'Địa chỉ' : 'Address'}
                               <span className="required">
                                 * <span className="sr-only">(required)</span>
                               </span>
@@ -208,7 +209,7 @@ const VisitFormBlock = () => {
                               id="Địa chỉ"
                             >
                               <span data-slot="select-value" style={{ pointerEvents: "none" }}>
-                                Địa chỉ
+                                {lang === 'VI' ? 'Địa chỉ' : 'Address'}
                               </span>
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -252,7 +253,7 @@ const VisitFormBlock = () => {
                               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                               htmlFor="Field of Interest"
                             >
-                              Ngành nghề bạn quan tâm
+                              {lang === 'VI' ? 'Ngành nghề bạn quan tâm' : 'Field of Interest'}
                               <span className="required">
                                 * <span className="sr-only">(required)</span>
                               </span>
@@ -271,7 +272,7 @@ const VisitFormBlock = () => {
                               id="Field of Interest"
                             >
                               <span data-slot="select-value" style={{ pointerEvents: "none" }}>
-                                Ngành nghề bạn quan tâm
+                                {lang === 'VI' ? 'Ngành nghề bạn quan tâm' : 'Field of Interest'}
                               </span>
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -315,7 +316,7 @@ const VisitFormBlock = () => {
                               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                               htmlFor="Trình độ học vấn"
                             >
-                              Trình độ học vấn
+                              {lang === 'VI' ? 'Trình độ học vấn' : 'Education Level'}
                               <span className="required">
                                 * <span className="sr-only">(required)</span>
                               </span>
@@ -334,7 +335,7 @@ const VisitFormBlock = () => {
                               id="Trình độ học vấn"
                             >
                               <span data-slot="select-value" style={{ pointerEvents: "none" }}>
-                                Trình độ học vấn
+                                {lang === 'VI' ? 'Trình độ học vấn' : 'Education Level'}
                               </span>
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -379,7 +380,7 @@ const VisitFormBlock = () => {
                         form="2"
                         type="submit"
                       >
-                        Nộp
+                        {lang === 'VI' ? 'Nộp' : 'Submit'}
                       </button>
                     </form>
                   </div>

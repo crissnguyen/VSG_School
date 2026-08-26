@@ -1,3 +1,81 @@
+/* ============================================================
+   PERFORMANCE OPTIMIZATIONS — Scroll Smoothness Upgrade
+   - content-visibility: auto → skip off-screen rendering
+   - will-change + translateZ(0) → force GPU compositor layer
+   - image-rendering optimization → crisp, non-jank images
+   ============================================================ */
+
+/* ---- Passive scroll: skip rendering off-screen sections ---- */
+.vgs-page > section {
+  content-visibility: auto;
+  /* Real section heights to avoid layout recalculation jank */
+  contain-intrinsic-size: 0 600px;
+}
+
+/* ---- GPU compositor layers for animated elements ---- */
+[data-aos] {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+/* ---- Smooth image scale hover (GPU-accelerated) ---- */
+.group-hover\:scale-105,
+[class*="hover:scale"] {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ---- Prevent layout thrashing on transitions ---- */
+[class*="transition-"] {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ---- Optimize scroll containers ---- */
+.swiper-wrapper {
+  -webkit-overflow-scrolling: touch;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.swiper-slide {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ---- Smooth image rendering during scroll ---- */
+img {
+  image-rendering: -webkit-optimize-contrast;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ---- Prevent overscroll rubberbanding on mobile ---- */
+html {
+  overscroll-behavior-y: none;
+  scroll-behavior: smooth;
+}
+
+body {
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- Optimize all absolute/fixed positioned layers ---- */
+[class*="absolute"],
+[class*="fixed"] {
+  transform: translateZ(0);
+}
+
+/* ---- Reduce paint area for hover states ---- */
+a,
+button {
+  isolation: isolate;
+}
+
+
 @layer payload-default {
      .icon--copy {
           width: 1.53846rem;

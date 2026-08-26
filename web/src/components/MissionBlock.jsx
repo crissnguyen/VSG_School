@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const MissionBlock = () => {
+  const { t } = useLanguage();
   return (
     <>
       <section
@@ -39,15 +41,13 @@ const MissionBlock = () => {
             <div className="relative z-10 flex flex-col items-center justify-center gap-6 lg:gap-[28px] shrink-0">
               <div className="flex flex-col items-center gap-2 text-center whitespace-pre-wrap">
                 <p className="font-vlg-grotesk text-[16px] leading-[24px] md:text-[18px] md:leading-[28px] tracking-[0.2px] text-vgs-text-dark">
-                  TUYÊN BỐ SỨ MỆNH
+                  {t('home.missionTitle')}
                 </p>
                 <p
                   data-aos="fade-up"
                   className="font-vlg-sans font-medium text-[24px] leading-[32px] md:text-[32px] md:leading-[40px] lg:text-[40px] lg:leading-[48px] tracking-[-0.3px] text-black w-full max-w-[1046px] aos-init"
                 >
-                  Chuẩn bị cho thế hệ tiềm năng tiếp theo của Việt Nam năng lực cạnh tranh toàn cầu
-                  trong kỷ nguyên mới, sẵn sàng cho tương lai - đồng thời giữ vững bản sắc và trách
-                  nhiệm với cộng đồng.
+                  {t('home.missionDesc')}
                 </p>
               </div>
               <a
@@ -67,7 +67,7 @@ const MissionBlock = () => {
                   />
                 </span>
                 <span className="relative px-4 py-1 whitespace-nowrap font-vlg-grotesk text-base font-semibold leading-none tracking-[-0.18px] transition-colors duration-300 text-center h-full flex items-center justify-center text-white group-hover/btn:text-vgs-red">
-                  Learn more
+                  {t('home.learnMore')}
                 </span>
               </a>
             </div>

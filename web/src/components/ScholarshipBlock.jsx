@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const ScholarshipBlock = () => {
+  const { lang } = useLanguage();
   return (
     <>
       <section className="relative overflow-hidden bg-vgs-red lg:h-[490px]">
@@ -49,16 +51,14 @@ const ScholarshipBlock = () => {
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-0.5">
                 <p className="font-vlg-grotesk text-base leading-6 tracking-[0.2px] text-white">
-                  HỌC BỔNG VGS
+                  {lang === 'VI' ? 'HỌC BỔNG VGS' : 'VGS SCHOLARSHIPS'}
                 </p>
                 <h2 className="font-vlg-sans font-medium text-xl leading-7 tracking-[-0.2px] text-white">
-                  VGS cung cấp Học bổng Tài năng Toàn cầu và Học bổng Thành tích cho thế hệ sinh
-                  viên tài năng
+                  {lang === 'VI' ? 'VGS cung cấp Học bổng Tài năng Toàn cầu và Học bổng Thành tích cho thế hệ sinh viên tài năng' : 'VGS offers Global Talent and Merit Scholarships for the next generation of talented students'}
                 </h2>
               </div>
               <p className="font-vlg-grotesk text-sm leading-5 tracking-[0.2px] text-white">
-                Chúng tôi tìm kiếm sinh viên có tiềm năng học thuật, năng lực tiếng Anh, tố chất
-                lãnh đạo, sự tò mò trí tuệ và cam kết tạo tác động
+                {lang === 'VI' ? 'Chúng tôi tìm kiếm sinh viên có tiềm năng học thuật, năng lực tiếng Anh, tố chất lãnh đạo, sự tò mò trí tuệ và cam kết tạo tác động' : 'We look for students with academic potential, English proficiency, leadership qualities, intellectual curiosity, and a commitment to making an impact'}
               </p>
             </div>
             <a
@@ -78,7 +78,7 @@ const ScholarshipBlock = () => {
                 />
               </span>
               <span className="relative px-4 py-1 whitespace-nowrap font-vlg-grotesk text-base font-semibold leading-none tracking-[-0.18px] transition-colors duration-300 text-center h-full flex items-center justify-center text-white">
-                Đăng ký ngay
+                {lang === 'VI' ? 'Đăng ký ngay' : 'Apply Now'}
               </span>
             </a>
           </div>
@@ -89,15 +89,13 @@ const ScholarshipBlock = () => {
           >
             <div className="flex flex-col gap-6 text-white w-[454px]">
               <div className="flex flex-col gap-0.5">
-                <p className="font-vlg-grotesk text-lg leading-7 tracking-[0.2px]">HỌC BỔNG VGS</p>
+                <p className="font-vlg-grotesk text-lg leading-7 tracking-[0.2px]">{lang === 'VI' ? 'HỌC BỔNG VGS' : 'VGS SCHOLARSHIPS'}</p>
                 <h2 className="font-vlg-sans font-medium text-[32px] leading-[38px] tracking-[-0.2px] whitespace-pre-line">
-                  VGS cung cấp Học bổng Tài năng Toàn cầu và Học bổng Thành tích cho thế hệ sinh
-                  viên tài năng
+                  {lang === 'VI' ? 'VGS cung cấp Học bổng Tài năng Toàn cầu và Học bổng Thành tích cho thế hệ sinh viên tài năng' : 'VGS offers Global Talent and Merit Scholarships for the next generation of talented students'}
                 </h2>
               </div>
               <p className="font-vlg-grotesk text-sm leading-5 tracking-[0.2px] w-[437px] whitespace-pre-wrap">
-                Chúng tôi tìm kiếm sinh viên có tiềm năng học thuật, năng lực tiếng Anh, tố chất
-                lãnh đạo, sự tò mò trí tuệ và cam kết tạo tác động
+                {lang === 'VI' ? 'Chúng tôi tìm kiếm sinh viên có tiềm năng học thuật, năng lực tiếng Anh, tố chất lãnh đạo, sự tò mò trí tuệ và cam kết tạo tác động' : 'We look for students with academic potential, English proficiency, leadership qualities, intellectual curiosity, and a commitment to making an impact'}
               </p>
             </div>
             <a
@@ -117,7 +115,7 @@ const ScholarshipBlock = () => {
                 />
               </span>
               <span className="relative px-4 py-1 whitespace-nowrap font-vlg-grotesk text-base font-semibold leading-none tracking-[-0.18px] transition-colors duration-300 text-center h-full flex items-center justify-center text-white">
-                Đăng ký ngay
+                {lang === 'VI' ? 'Đăng ký ngay' : 'Apply Now'}
               </span>
             </a>
           </div>

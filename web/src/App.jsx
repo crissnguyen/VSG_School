@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import VGSCover from './VGSCover';
 import NewsPage from './pages/NewsPage/NewsPage';
 import AdminLayout from './pages/AdminPage/AdminLayout';
+import { LanguageProvider } from './contexts/LanguageContext';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -17,7 +18,7 @@ function App() {
   }, []);
 
   return (
-    <>
+    <LanguageProvider>
       {currentPage === 'home' && (
         <div className="relative">
           <VGSCover 
@@ -47,7 +48,7 @@ function App() {
           setCurrentPage('home');
         }} />
       )}
-    </>
+    </LanguageProvider>
   );
 }
 

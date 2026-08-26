@@ -1,17 +1,29 @@
 import React, { useEffect, useRef } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const FieldsOfStudyBlock = () => {
+  const { lang } = useLanguage();
   return (
     <>
+      <style>{`
+        .fields-wave {
+          left: 0;
+          transform: translateX(-809px);
+          transition: transform 700ms cubic-bezier(0.25, 0.1, 0.25, 1);
+          will-change: transform;
+        }
+        .group:hover .fields-wave {
+          transform: translateX(-301px);
+        }
+      `}</style>
       <section className="bg-vgs-bg-gray">
-        <div className="container flex flex-col items-center gap-6 lg:gap-10 pt-8 lg:pt-10 pb-10 lg:pb-[60px] px-4 sm:px-6 lg:px-8">
+        <div className="container flex flex-col items-center gap-6 lg:gap-10 pt-16 lg:pt-24 xl:pt-32 pb-16 lg:pb-32 xl:pb-40 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center gap-0.5 text-center max-w-[670px] xl:max-w-4xl">
             <h6 className="font-vlg-sans text-base lg:text-xl leading-5 lg:leading-6 text-vgs-text-dark">
-              LĨNH VỰC ĐÀO TẠO
+              {lang === 'VI' ? 'LĨNH VỰC ĐÀO TẠO' : 'FIELDS OF STUDY'}
             </h6>
             <h4 className="font-vlg-sans font-medium tracking-[-0.2px] text-vgs-darker-red">
-              VGS định hướng đào tạo liên ngành, gắn với nhu cầu toàn cầu và chiến lược phát triển
-              của Việt Nam.
+              {lang === 'VI' ? 'VGS định hướng đào tạo liên ngành, gắn với nhu cầu toàn cầu và chiến lược phát triển của Việt Nam.' : 'VGS focuses on interdisciplinary training, associated with global needs and Vietnam\'s development strategy.'}
             </h4>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 w-full lg:gap-6">
@@ -22,7 +34,7 @@ const FieldsOfStudyBlock = () => {
               <div className="flex items-center h-[148px] w-full">
                 <div className="flex flex-col h-full justify-between pl-3 pr-2 py-2 w-1/2 max-w-96 shrink-0">
                   <h3 className="font-vlg-sans font-normal text-[24px] leading-[30px] tracking-[-0.3px] text-vgs-text-dark">
-                    Kinh doanh - Quản lý{" "}
+                    {lang === 'VI' ? 'Kinh doanh - Quản lý' : 'Business - Management'}
                   </h3>
                   <button type="button" className="flex items-center text-vgs-red">
                     <span className="font-vlg-grotesk font-bold text-[16px] leading-[22px] tracking-[-0.18px]">
@@ -73,8 +85,7 @@ const FieldsOfStudyBlock = () => {
                       <path d="M55 0L55 83L0 0L55 0Z" fill="#D50032" />
                     </svg>
                     <p className="font-vlg-grotesk font-normal text-[14px] leading-[20px] tracking-[0.2px] text-white">
-                      Ươm mầm tinh thần doanh nhân, từ ý tưởng đến thực thi, với hệ sinh thái khởi
-                      nghiệp kết nối doanh nghiệp và nhà đầu tư.
+                      {lang === 'VI' ? 'Ươm mầm tinh thần doanh nhân, từ ý tưởng đến thực thi, với hệ sinh thái khởi nghiệp kết nối doanh nghiệp và nhà đầu tư.' : 'Nurturing entrepreneurship, from idea to execution, with a startup ecosystem connecting businesses and investors.'}
                     </p>
                   </div>
                 </div>
@@ -102,7 +113,7 @@ const FieldsOfStudyBlock = () => {
                 </div>
               </div>
               <div
-                className="absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2] transition-[left] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] -left-[809px] group-hover:-left-[301px]"
+                className="fields-wave absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2]"
                 aria-hidden="true"
               >
                 <img
@@ -114,12 +125,11 @@ const FieldsOfStudyBlock = () => {
               </div>
               <div className="relative flex flex-col gap-4 h-full items-start justify-end py-6 w-1/2 max-w-94 shrink-0 group-hover:justify-center z-[3]">
                 <h3 className="font-vlg-sans text-3xl xl:text-4xl 2xl:text-[40px] max-w-[80%] group-hover:max-w-3/2 tracking-[-0.3px] text-vgs-text-dark transition-colors duration-500 group-hover:text-white text-balance">
-                  Kinh doanh - Quản lý{" "}
+                  {lang === 'VI' ? 'Kinh doanh - Quản lý' : 'Business - Management'}
                 </h3>
                 <div className="w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] h-0 group-hover:h-[142px]">
                   <p className="font-vlg-grotesk text-[14px] leading-[20px] tracking-[0.2px] text-vgs-text-dark transition-colors duration-500 max-w-[307px] group-hover:text-white">
-                    Ươm mầm tinh thần doanh nhân, từ ý tưởng đến thực thi, với hệ sinh thái khởi
-                    nghiệp kết nối doanh nghiệp và nhà đầu tư.
+                    {lang === 'VI' ? 'Ươm mầm tinh thần doanh nhân, từ ý tưởng đến thực thi, với hệ sinh thái khởi nghiệp kết nối doanh nghiệp và nhà đầu tư.' : 'Nurturing entrepreneurship, from idea to execution, with a startup ecosystem connecting businesses and investors.'}
                   </p>
                 </div>
               </div>
@@ -131,7 +141,7 @@ const FieldsOfStudyBlock = () => {
               <div className="flex items-center h-[148px] w-full">
                 <div className="flex flex-col h-full justify-between pl-3 pr-2 py-2 w-1/2 max-w-96 shrink-0">
                   <h3 className="font-vlg-sans font-normal text-[24px] leading-[30px] tracking-[-0.3px] text-vgs-text-dark">
-                    Truyền Thông
+                    {lang === 'VI' ? 'Truyền Thông' : 'Communications'}
                   </h3>
                   <button type="button" className="flex items-center text-vgs-red">
                     <span className="font-vlg-grotesk font-bold text-[16px] leading-[22px] tracking-[-0.18px]">
@@ -182,8 +192,7 @@ const FieldsOfStudyBlock = () => {
                       <path d="M55 0L55 83L0 0L55 0Z" fill="#D50032" />
                     </svg>
                     <p className="font-vlg-grotesk font-normal text-[14px] leading-[20px] tracking-[0.2px] text-white">
-                      Lĩnh vực đào tạo về sáng tạo nội dung, xây dựng thương hiệu, quảng bá hình ảnh
-                      và kết nối cộng đồng thông qua các nền tảng truyền thông hiện đại.
+                      {lang === 'VI' ? 'Lĩnh vực đào tạo về sáng tạo nội dung, xây dựng thương hiệu, quảng bá hình ảnh và kết nối cộng đồng thông qua các nền tảng truyền thông hiện đại.' : 'Training field in content creation, branding, image promotion, and community connection through modern media platforms.'}
                     </p>
                   </div>
                 </div>
@@ -211,7 +220,7 @@ const FieldsOfStudyBlock = () => {
                 </div>
               </div>
               <div
-                className="absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2] transition-[left] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] -left-[809px] group-hover:-left-[301px]"
+                className="fields-wave absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2]"
                 aria-hidden="true"
               >
                 <img
@@ -223,12 +232,11 @@ const FieldsOfStudyBlock = () => {
               </div>
               <div className="relative flex flex-col gap-4 h-full items-start justify-end py-6 w-1/2 max-w-94 shrink-0 group-hover:justify-center z-[3]">
                 <h3 className="font-vlg-sans text-3xl xl:text-4xl 2xl:text-[40px] max-w-[80%] group-hover:max-w-3/2 tracking-[-0.3px] text-vgs-text-dark transition-colors duration-500 group-hover:text-white text-balance">
-                  Truyền Thông
+                  {lang === 'VI' ? 'Truyền Thông' : 'Communications'}
                 </h3>
                 <div className="w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] h-0 group-hover:h-[142px]">
                   <p className="font-vlg-grotesk text-[14px] leading-[20px] tracking-[0.2px] text-vgs-text-dark transition-colors duration-500 max-w-[307px] group-hover:text-white">
-                    Lĩnh vực đào tạo về sáng tạo nội dung, xây dựng thương hiệu, quảng bá hình ảnh
-                    và kết nối cộng đồng thông qua các nền tảng truyền thông hiện đại.
+                    {lang === 'VI' ? 'Lĩnh vực đào tạo về sáng tạo nội dung, xây dựng thương hiệu, quảng bá hình ảnh và kết nối cộng đồng thông qua các nền tảng truyền thông hiện đại.' : 'Training field in content creation, branding, image promotion, and community connection through modern media platforms.'}
                   </p>
                 </div>
               </div>
@@ -240,7 +248,7 @@ const FieldsOfStudyBlock = () => {
               <div className="flex items-center h-[148px] w-full">
                 <div className="flex flex-col h-full justify-between pl-3 pr-2 py-2 w-1/2 max-w-96 shrink-0">
                   <h3 className="font-vlg-sans font-normal text-[24px] leading-[30px] tracking-[-0.3px] text-vgs-text-dark">
-                    Công Nghệ - Kỹ Thuật
+                    {lang === 'VI' ? 'Công Nghệ - Kỹ Thuật' : 'Technology - Engineering'}
                   </h3>
                   <button type="button" className="flex items-center text-vgs-red">
                     <span className="font-vlg-grotesk font-bold text-[16px] leading-[22px] tracking-[-0.18px]">
@@ -291,8 +299,7 @@ const FieldsOfStudyBlock = () => {
                       <path d="M55 0L55 83L0 0L55 0Z" fill="#D50032" />
                     </svg>
                     <p className="font-vlg-grotesk font-normal text-[14px] leading-[20px] tracking-[0.2px] text-white">
-                      Trang bị kiến thức công nghệ tiên tiến, từ trí tuệ nhân tạo đến khoa học dữ
-                      liệu, chuẩn bị cho nền kinh tế số toàn cầu.
+                      {lang === 'VI' ? 'Trang bị kiến thức công nghệ tiên tiến, từ trí tuệ nhân tạo đến khoa học dữ liệu, chuẩn bị cho nền kinh tế số toàn cầu.' : 'Equipping with advanced technology knowledge, from artificial intelligence to data science, preparing for the global digital economy.'}
                     </p>
                   </div>
                 </div>
@@ -320,7 +327,7 @@ const FieldsOfStudyBlock = () => {
                 </div>
               </div>
               <div
-                className="absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2] transition-[left] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] -left-[809px] group-hover:-left-[301px]"
+                className="fields-wave absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2]"
                 aria-hidden="true"
               >
                 <img
@@ -332,12 +339,11 @@ const FieldsOfStudyBlock = () => {
               </div>
               <div className="relative flex flex-col gap-4 h-full items-start justify-end py-6 w-1/2 max-w-94 shrink-0 group-hover:justify-center z-[3]">
                 <h3 className="font-vlg-sans text-3xl xl:text-4xl 2xl:text-[40px] max-w-[80%] group-hover:max-w-3/2 tracking-[-0.3px] text-vgs-text-dark transition-colors duration-500 group-hover:text-white text-balance">
-                  Công Nghệ - Kỹ Thuật
+                  {lang === 'VI' ? 'Công Nghệ - Kỹ Thuật' : 'Technology - Engineering'}
                 </h3>
                 <div className="w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] h-0 group-hover:h-[142px]">
                   <p className="font-vlg-grotesk text-[14px] leading-[20px] tracking-[0.2px] text-vgs-text-dark transition-colors duration-500 max-w-[307px] group-hover:text-white">
-                    Trang bị kiến thức công nghệ tiên tiến, từ trí tuệ nhân tạo đến khoa học dữ
-                    liệu, chuẩn bị cho nền kinh tế số toàn cầu.
+                    {lang === 'VI' ? 'Trang bị kiến thức công nghệ tiên tiến, từ trí tuệ nhân tạo đến khoa học dữ liệu, chuẩn bị cho nền kinh tế số toàn cầu.' : 'Equipping with advanced technology knowledge, from artificial intelligence to data science, preparing for the global digital economy.'}
                   </p>
                 </div>
               </div>
@@ -349,7 +355,7 @@ const FieldsOfStudyBlock = () => {
               <div className="flex items-center h-[148px] w-full">
                 <div className="flex flex-col h-full justify-between pl-3 pr-2 py-2 w-1/2 max-w-96 shrink-0">
                   <h3 className="font-vlg-sans font-normal text-[24px] leading-[30px] tracking-[-0.3px] text-vgs-text-dark">
-                    Thiết Kế - Nghệ thuật
+                    {lang === 'VI' ? 'Thiết Kế - Nghệ thuật' : 'Design - Arts'}
                   </h3>
                   <button type="button" className="flex items-center text-vgs-red">
                     <span className="font-vlg-grotesk font-bold text-[16px] leading-[22px] tracking-[-0.18px]">
@@ -400,8 +406,7 @@ const FieldsOfStudyBlock = () => {
                       <path d="M55 0L55 83L0 0L55 0Z" fill="#D50032" />
                     </svg>
                     <p className="font-vlg-grotesk font-normal text-[14px] leading-[20px] tracking-[0.2px] text-white">
-                      Phát triển tư duy thiết kế sáng tạo, kỹ năng truyền thông đa phương tiện và
-                      khả năng kể chuyện bằng hình ảnh đẳng cấp quốc tế.
+                      {lang === 'VI' ? 'Phát triển tư duy thiết kế sáng tạo, kỹ năng truyền thông đa phương tiện và khả năng kể chuyện bằng hình ảnh đẳng cấp quốc tế.' : 'Developing creative design thinking, multimedia communication skills, and world-class visual storytelling capabilities.'}
                     </p>
                   </div>
                 </div>
@@ -429,7 +434,7 @@ const FieldsOfStudyBlock = () => {
                 </div>
               </div>
               <div
-                className="absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2] transition-[left] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] -left-[809px] group-hover:-left-[301px]"
+                className="fields-wave absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2]"
                 aria-hidden="true"
               >
                 <img
@@ -441,12 +446,11 @@ const FieldsOfStudyBlock = () => {
               </div>
               <div className="relative flex flex-col gap-4 h-full items-start justify-end py-6 w-1/2 max-w-94 shrink-0 group-hover:justify-center z-[3]">
                 <h3 className="font-vlg-sans text-3xl xl:text-4xl 2xl:text-[40px] max-w-[80%] group-hover:max-w-3/2 tracking-[-0.3px] text-vgs-text-dark transition-colors duration-500 group-hover:text-white text-balance">
-                  Thiết Kế - Nghệ thuật
+                  {lang === 'VI' ? 'Thiết Kế - Nghệ thuật' : 'Design - Arts'}
                 </h3>
                 <div className="w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] h-0 group-hover:h-[142px]">
                   <p className="font-vlg-grotesk text-[14px] leading-[20px] tracking-[0.2px] text-vgs-text-dark transition-colors duration-500 max-w-[307px] group-hover:text-white">
-                    Phát triển tư duy thiết kế sáng tạo, kỹ năng truyền thông đa phương tiện và khả
-                    năng kể chuyện bằng hình ảnh đẳng cấp quốc tế.
+                    {lang === 'VI' ? 'Phát triển tư duy thiết kế sáng tạo, kỹ năng truyền thông đa phương tiện và khả năng kể chuyện bằng hình ảnh đẳng cấp quốc tế.' : 'Developing creative design thinking, multimedia communication skills, and world-class visual storytelling capabilities.'}
                   </p>
                 </div>
               </div>
@@ -458,7 +462,7 @@ const FieldsOfStudyBlock = () => {
               <div className="flex items-center h-[148px] w-full">
                 <div className="flex flex-col h-full justify-between pl-3 pr-2 py-2 w-1/2 max-w-96 shrink-0">
                   <h3 className="font-vlg-sans font-normal text-[24px] leading-[30px] tracking-[-0.3px] text-vgs-text-dark">
-                    Du lịch
+                    {lang === 'VI' ? 'Du lịch' : 'Tourism'}
                   </h3>
                   <button type="button" className="flex items-center text-vgs-red">
                     <span className="font-vlg-grotesk font-bold text-[16px] leading-[22px] tracking-[-0.18px]">
@@ -509,9 +513,7 @@ const FieldsOfStudyBlock = () => {
                       <path d="M55 0L55 83L0 0L55 0Z" fill="#D50032" />
                     </svg>
                     <p className="font-vlg-grotesk font-normal text-[14px] leading-[20px] tracking-[0.2px] text-white">
-                      Phát triển theo chuẩn quốc tế, giúp sinh viên hiểu sâu về quản trị dịch vụ,
-                      trải nghiệm khách hàng và văn hóa toàn cầu, đồng thời rèn luyện kỹ năng thực
-                      tiễn để dẫn dắt ngành công nghiệp du lịch trong bối cảnh hội nhập.
+                      {lang === 'VI' ? 'Phát triển theo chuẩn quốc tế, giúp sinh viên hiểu sâu về quản trị dịch vụ, trải nghiệm khách hàng và văn hóa toàn cầu, đồng thời rèn luyện kỹ năng thực tiễn để dẫn dắt ngành công nghiệp du lịch trong bối cảnh hội nhập.' : 'Developing to international standards, helping students deeply understand service management, customer experience, and global culture, while practicing practical skills to lead the tourism industry in the context of integration.'}
                     </p>
                   </div>
                 </div>
@@ -539,7 +541,7 @@ const FieldsOfStudyBlock = () => {
                 </div>
               </div>
               <div
-                className="absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2] transition-[left] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] -left-[809px] group-hover:-left-[301px]"
+                className="fields-wave absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2]"
                 aria-hidden="true"
               >
                 <img
@@ -551,13 +553,11 @@ const FieldsOfStudyBlock = () => {
               </div>
               <div className="relative flex flex-col gap-4 h-full items-start justify-end py-6 w-1/2 max-w-94 shrink-0 group-hover:justify-center z-[3]">
                 <h3 className="font-vlg-sans text-3xl xl:text-4xl 2xl:text-[40px] max-w-[80%] group-hover:max-w-3/2 tracking-[-0.3px] text-vgs-text-dark transition-colors duration-500 group-hover:text-white text-balance">
-                  Du lịch
+                  {lang === 'VI' ? 'Du lịch' : 'Tourism'}
                 </h3>
                 <div className="w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] h-0 group-hover:h-[142px]">
                   <p className="font-vlg-grotesk text-[14px] leading-[20px] tracking-[0.2px] text-vgs-text-dark transition-colors duration-500 max-w-[307px] group-hover:text-white">
-                    Phát triển theo chuẩn quốc tế, giúp sinh viên hiểu sâu về quản trị dịch vụ, trải
-                    nghiệm khách hàng và văn hóa toàn cầu, đồng thời rèn luyện kỹ năng thực tiễn để
-                    dẫn dắt ngành công nghiệp du lịch trong bối cảnh hội nhập.
+                    {lang === 'VI' ? 'Phát triển theo chuẩn quốc tế, giúp sinh viên hiểu sâu về quản trị dịch vụ, trải nghiệm khách hàng và văn hóa toàn cầu, đồng thời rèn luyện kỹ năng thực tiễn để dẫn dắt ngành công nghiệp du lịch trong bối cảnh hội nhập.' : 'Developing to international standards, helping students deeply understand service management, customer experience, and global culture, while practicing practical skills to lead the tourism industry in the context of integration.'}
                   </p>
                 </div>
               </div>
@@ -569,7 +569,7 @@ const FieldsOfStudyBlock = () => {
               <div className="flex items-center h-[148px] w-full">
                 <div className="flex flex-col h-full justify-between pl-3 pr-2 py-2 w-1/2 max-w-96 shrink-0">
                   <h3 className="font-vlg-sans font-normal text-[24px] leading-[30px] tracking-[-0.3px] text-vgs-text-dark">
-                    Kiến trúc
+                    {lang === 'VI' ? 'Kiến trúc' : 'Architecture'}
                   </h3>
                   <button type="button" className="flex items-center text-vgs-red">
                     <span className="font-vlg-grotesk font-bold text-[16px] leading-[22px] tracking-[-0.18px]">
@@ -620,10 +620,7 @@ const FieldsOfStudyBlock = () => {
                       <path d="M55 0L55 83L0 0L55 0Z" fill="#D50032" />
                     </svg>
                     <p className="font-vlg-grotesk font-normal text-[14px] leading-[20px] tracking-[0.2px] text-white">
-                      {" "}
-                      Phát triển tư duy sáng tạo, năng lực thiết kế bền vững và khả năng giải quyết
-                      các vấn đề đô thị toàn cầu thông qua học tập liên ngành và trải nghiệm thực
-                      tiễn.
+                      {lang === 'VI' ? 'Phát triển tư duy sáng tạo, năng lực thiết kế bền vững và khả năng giải quyết các vấn đề đô thị toàn cầu thông qua học tập liên ngành và trải nghiệm thực tiễn.' : 'Developing creative thinking, sustainable design capabilities, and the ability to solve global urban problems through interdisciplinary learning and practical experience.'}
                     </p>
                   </div>
                 </div>
@@ -651,7 +648,7 @@ const FieldsOfStudyBlock = () => {
                 </div>
               </div>
               <div
-                className="absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2] transition-[left] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] -left-[809px] group-hover:-left-[301px]"
+                className="fields-wave absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2]"
                 aria-hidden="true"
               >
                 <img
@@ -663,14 +660,11 @@ const FieldsOfStudyBlock = () => {
               </div>
               <div className="relative flex flex-col gap-4 h-full items-start justify-end py-6 w-1/2 max-w-94 shrink-0 group-hover:justify-center z-[3]">
                 <h3 className="font-vlg-sans text-3xl xl:text-4xl 2xl:text-[40px] max-w-[80%] group-hover:max-w-3/2 tracking-[-0.3px] text-vgs-text-dark transition-colors duration-500 group-hover:text-white text-balance">
-                  Kiến trúc
+                  {lang === 'VI' ? 'Kiến trúc' : 'Architecture'}
                 </h3>
                 <div className="w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] h-0 group-hover:h-[142px]">
                   <p className="font-vlg-grotesk text-[14px] leading-[20px] tracking-[0.2px] text-vgs-text-dark transition-colors duration-500 max-w-[307px] group-hover:text-white">
-                    {" "}
-                    Phát triển tư duy sáng tạo, năng lực thiết kế bền vững và khả năng giải quyết
-                    các vấn đề đô thị toàn cầu thông qua học tập liên ngành và trải nghiệm thực
-                    tiễn.
+                    {lang === 'VI' ? 'Phát triển tư duy sáng tạo, năng lực thiết kế bền vững và khả năng giải quyết các vấn đề đô thị toàn cầu thông qua học tập liên ngành và trải nghiệm thực tiễn.' : 'Developing creative thinking, sustainable design capabilities, and the ability to solve global urban problems through interdisciplinary learning and practical experience.'}
                   </p>
                 </div>
               </div>
@@ -682,7 +676,7 @@ const FieldsOfStudyBlock = () => {
               <div className="flex items-center h-[148px] w-full">
                 <div className="flex flex-col h-full justify-between pl-3 pr-2 py-2 w-1/2 max-w-96 shrink-0">
                   <h3 className="font-vlg-sans font-normal text-[24px] leading-[30px] tracking-[-0.3px] text-vgs-text-dark">
-                    Xã hội Nhân văn - Ngôn ngữ
+                    {lang === 'VI' ? 'Xã hội Nhân văn - Ngôn ngữ' : 'Humanities - Languages'}
                   </h3>
                   <button type="button" className="flex items-center text-vgs-red">
                     <span className="font-vlg-grotesk font-bold text-[16px] leading-[22px] tracking-[-0.18px]">
@@ -733,8 +727,7 @@ const FieldsOfStudyBlock = () => {
                       <path d="M55 0L55 83L0 0L55 0Z" fill="#D50032" />
                     </svg>
                     <p className="font-vlg-grotesk font-normal text-[14px] leading-[20px] tracking-[0.2px] text-white">
-                      Phát triển tư duy phản biện, năng lực ngôn ngữ đa văn hóa và khả năng phân
-                      tích xã hội, sẵn sàng thích ứng và kết nối trong môi trường toàn cầu.
+                      {lang === 'VI' ? 'Phát triển tư duy phản biện, năng lực ngôn ngữ đa văn hóa và khả năng phân tích xã hội, sẵn sàng thích ứng và kết nối trong môi trường toàn cầu.' : 'Developing critical thinking, multicultural language capabilities, and social analysis skills, ready to adapt and connect in a global environment.'}
                     </p>
                   </div>
                 </div>
@@ -762,7 +755,7 @@ const FieldsOfStudyBlock = () => {
                 </div>
               </div>
               <div
-                className="absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2] transition-[left] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] -left-[809px] group-hover:-left-[301px]"
+                className="fields-wave absolute top-0 h-[288px] w-[846px] pointer-events-none -scale-y-100 z-[2]"
                 aria-hidden="true"
               >
                 <img
@@ -774,12 +767,11 @@ const FieldsOfStudyBlock = () => {
               </div>
               <div className="relative flex flex-col gap-4 h-full items-start justify-end py-6 w-1/2 max-w-94 shrink-0 group-hover:justify-center z-[3]">
                 <h3 className="font-vlg-sans text-3xl xl:text-4xl 2xl:text-[40px] max-w-[80%] group-hover:max-w-3/2 tracking-[-0.3px] text-vgs-text-dark transition-colors duration-500 group-hover:text-white text-balance">
-                  Xã hội Nhân văn - Ngôn ngữ
+                  {lang === 'VI' ? 'Xã hội Nhân văn - Ngôn ngữ' : 'Humanities - Languages'}
                 </h3>
                 <div className="w-full overflow-hidden transition-[height] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] h-0 group-hover:h-[142px]">
                   <p className="font-vlg-grotesk text-[14px] leading-[20px] tracking-[0.2px] text-vgs-text-dark transition-colors duration-500 max-w-[307px] group-hover:text-white">
-                    Phát triển tư duy phản biện, năng lực ngôn ngữ đa văn hóa và khả năng phân tích
-                    xã hội, sẵn sàng thích ứng và kết nối trong môi trường toàn cầu.
+                    {lang === 'VI' ? 'Phát triển tư duy phản biện, năng lực ngôn ngữ đa văn hóa và khả năng phân tích xã hội, sẵn sàng thích ứng và kết nối trong môi trường toàn cầu.' : 'Developing critical thinking, multicultural language capabilities, and social analysis skills, ready to adapt and connect in a global environment.'}
                   </p>
                 </div>
               </div>

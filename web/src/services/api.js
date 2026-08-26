@@ -7,19 +7,21 @@ const BASE = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://vs
 
 // Helper: check if backend is reachable
 let _backendOnline = null;
+let _lastCheck = 0;
 async function isBackendOnline() {
-  if (_backendOnline !== null) return _backendOnline;
+  const now = Date.now();
+  // Cache result: online = 30s, offline = 60s (avoid repeated slow checks)
+  if (_backendOnline === true && now - _lastCheck < 30000) return true;
+  if (_backendOnline === false && now - _lastCheck < 60000) return false;
   try {
-    const res = await fetch(`${BASE}/health`, { signal: AbortSignal.timeout(1500) });
+    const res = await fetch(`${BASE}/health`, { signal: AbortSignal.timeout(500) });
     _backendOnline = res.ok;
   } catch {
     _backendOnline = false;
   }
+  _lastCheck = now;
   return _backendOnline;
 }
-
-// Reset cache mỗi 30 giây để auto-reconnect
-setInterval(() => { _backendOnline = null; }, 30000);
 
 async function apiFetch(url, options = {}) {
   const res = await fetch(url, {
@@ -36,9 +38,95 @@ async function apiFetch(url, options = {}) {
 const LS_NEWS_KEY = 'vgs_admin_news';
 
 const DEFAULT_NEWS = [
-  { id: 1, title: 'CÔNG BỐ HỌC BỔNG TINH HOA ELITE PROGRAM 2026', category: 'Admissions', date: '18/06/2026', status: 'Published', content: '', thumbnail: 'https://vgs.edu.vn/api/media/file/VGS.KV.Ho%CC%A3cBo%CC%82%CC%89ng.Option1-4.png?2026-06-01T13%3A05%3A46.899Z', titleColor: '#000000', titleStyle: { bold: true, italic: false, uppercase: true } },
-  { id: 2, title: 'VGS MỞ RỘNG KẾT NỐI TOÀN CẦU CÙNG KLOOK', category: 'Academics', date: '17/06/2026', status: 'Published', content: '', thumbnail: 'https://vgs.edu.vn/api/media/file/Screenshot%202026-06-17%20at%2021.17.19.png?2026-06-17T14%3A17%3A40.069Z', titleColor: '#000000', titleStyle: { bold: true, italic: false, uppercase: true } },
-  { id: 3, title: 'Đoàn giảng viên, sinh viên Trường Đại học Văn Lang thăm ĐH Thượng Hải', category: 'Events', date: '16/06/2026', status: 'Published', content: '', thumbnail: 'https://vgs.edu.vn/api/media/file/20260611100700-DSC03152_5035603079-4695355422%20(1).jpg?2026-06-18T09%3A01%3A11.042Z', titleColor: '#000000', titleStyle: { bold: false, italic: false, uppercase: false } },
+  {
+    id: 5,
+    title: 'Đầu tư nhân lực thập niên mới: Trường Đại học Văn Lang công bố Học bổng Tinh hoa 800 triệu đồng/suất tuyển chọn nhân tài quốc gia',
+    category: 'TUYỂN SINH',
+    date: '20/06/2026',
+    status: 'Published',
+    thumbnail: '/image/gpt.png',
+    titleColor: '#161616',
+    titleStyle: { bold: true },
+    content: `<p>Chào mừng năm học 2026, Trường Đại học Văn Lang cùng Van Lang Global School chính thức công bố <strong>Học bổng Tinh hoa – Van Lang Global School Elite Program</strong>, chương trình học bổng dành cho thế hệ sinh viên ưu tú có năng lực học thuật nổi bật, tư duy hội nhập và khát vọng phát triển trong môi trường giáo dục quốc tế.</p>
+<p>Chương trình thể hiện cam kết của Van Lang Global School trong việc kiến tạo một môi trường giáo dục tinh hoa, nơi những tài năng trẻ Việt Nam được chuẩn bị nền tảng tri thức, năng lực thực tiễn và bản lĩnh toàn cầu để tự tin bước vào tương lai.</p>
+<h2>Giá trị học bổng</h2>
+<p><strong>300 suất học bổng tinh hoa</strong> được trao cho các thí sinh xuất sắc trên toàn quốc, với giá trị lên đến: <strong>800.000.000 VNĐ/suất</strong>.</p>
+<p>Đây là suất học bổng đặc quyền cao nhất dành riêng cho thế hệ sinh viên tinh hoa của Van Lang Global School.</p>
+<h2>Đặc quyền học tập và trải nghiệm</h2>
+<p>• <strong>Lộ trình đào tạo tinh gọn, chuyên sâu:</strong> Sinh viên được tiếp cận chương trình đào tạo trong 07 học kỳ, tương đương 3,5 năm, với định hướng học tập hiện đại, tối ưu hóa thời gian và gia tăng chiều sâu trải nghiệm.</p>
+<p>• <strong>01 học kỳ quốc tế tại đại học Top 40 thế giới:</strong> Sinh viên có cơ hội tham gia 01 học kỳ học tập quốc tế tại trường đại học thuộc Top 40 thế giới theo QS Ranking, mở rộng tư duy toàn cầu.</p>
+<p>• <strong>Cơ hội thực tập tại tập đoàn đối tác chiến lược:</strong> Ngay từ học kỳ thứ 4, sinh viên có cơ hội tiếp cận môi trường làm việc chuyên nghiệp tại các tập đoàn đối tác chiến lược.</p>
+<h2>Đối tượng ứng tuyển</h2>
+<p>Học bổng Tinh hoa VGS dành cho học sinh đạt giải thưởng Học sinh giỏi cấp Quốc gia, Quốc tế hoặc đạt Giải Nhất Học sinh giỏi cấp Tỉnh/Thành phố. Ứng viên cần sở hữu chứng chỉ ngoại ngữ <strong>IELTS Academic từ 6.0 trở lên</strong> hoặc tương đương.</p>`
+  },
+  {
+    id: 4,
+    title: 'Trường Đại học Văn Lang công bố thông tin tuyển sinh đại học chính quy 2026',
+    category: 'TUYỂN SINH',
+    date: '19/06/2026',
+    status: 'Published',
+    thumbnail: 'https://vgs.edu.vn/api/media/file/Kinh%20doanh%20Quo%CC%82%CC%81c%20te%CC%82%CC%81.jpg?2026-03-19T05%3A47%3A54.301Z',
+    titleColor: '#161616',
+    titleStyle: { bold: true },
+    content: `<p>Năm 2026, Trường Đại học Văn Lang công bố đề án tuyển sinh đại học chính quy với nhiều phương thức xét tuyển linh hoạt, mở rộng cơ hội cho thí sinh trên toàn quốc gia nhập môi trường học tập hiện đại, đạt chuẩn quốc tế.</p>
+<h2>Các phương thức xét tuyển năm 2026</h2>
+<p><strong>1. Xét tuyển kết quả thi tốt nghiệp THPT năm 2026:</strong> Thí sinh đăng ký xét tuyển theo các tổ hợp môn quy định của từng ngành đào tạo.</p>
+<p><strong>2. Xét tuyển kết quả học tập THPT (Học bạ):</strong> Xét tuyển dựa trên tổng điểm trung bình các môn học lớp 11 và học kỳ 1 lớp 12 hoặc điểm trung bình cả năm lớp 12.</p>
+<p><strong>3. Xét tuyển kết quả thi Đánh giá năng lực của ĐHQG TP.HCM:</strong> Áp dụng điểm thi ĐGNL năm 2026 cho tất cả các ngành đào tạo tại Văn Lang.</p>
+<p><strong>4. Xét tuyển thẳng theo quy định của Bộ GD&ĐT và của Trường:</strong> Ưu tiên thí sinh đạt giải học sinh giỏi cấp Quốc gia, Quốc tế và thí sinh sở hữu các chứng chỉ ngoại ngữ quốc tế.</p>
+<h2>Định hướng đào tạo hội nhập toàn cầu</h2>
+<p>Nhà trường tiếp tục đẩy mạnh các chương trình cử nhân quốc tế, liên kết đào tạo song bằng với các trường đại học uy tín hàng đầu tại Mỹ, Anh, Úc và Thụy Sĩ, mang lại trải nghiệm học tập vượt trội cho sinh viên.</p>`
+  },
+  {
+    id: 3,
+    title: 'Trường Đại học Văn Lang – lộ trình đăng ký tuyển sinh đại học và nhập học năm 2026',
+    category: 'TUYỂN SINH',
+    date: '18/06/2026',
+    status: 'Published',
+    thumbnail: '/image/gt2.png',
+    titleColor: '#161616',
+    titleStyle: { bold: true },
+    content: `<p>Để chuẩn bị tốt nhất cho kỳ tuyển sinh đại học 2026, Trường Đại học Văn Lang công bố chi tiết lộ trình đăng ký xét tuyển và mốc thời gian làm thủ tục nhập học dành cho các tân sinh viên.</p>
+<h2>Lộ trình tuyển sinh chi tiết</h2>
+<p>• <strong>Giai đoạn 1 (Tháng 03/2026 – Tháng 05/2026):</strong> Nhận hồ sơ xét tuyển sớm bằng học bạ THPT và các chứng chỉ tài năng quốc tế.</p>
+<p>• <strong>Giai đoạn 2 (Tháng 07/2026):</strong> Đăng ký nguyện vọng trên Hệ thống tuyển sinh chung của Bộ Giáo dục & Đào tạo.</p>
+<p>• <strong>Giai đoạn 3 (Tháng 08/2026):</strong> Công bố kết quả trúng tuyển chính thức và tổ chức xác nhận nhập học trực tuyến.</p>
+<h2>Hướng dẫn thủ tục nhập học trực tuyến</h2>
+<p>Thí sinh trúng tuyển có thể nộp hồ sơ nhập học trực tuyến nhanh chóng qua Cổng tuyển sinh chính thức <strong>tuyensinh.vlu.edu.vn</strong> với quy trình xác thực đơn giản, minh bạch và an toàn.</p>`
+  },
+  {
+    id: 2,
+    title: 'Trường Đại học Văn Lang công bố điểm sàn tuyển sinh 2026: Mở rộng phương thức xét tuyển',
+    category: 'TUYỂN SINH',
+    date: '17/06/2026',
+    status: 'Published',
+    thumbnail: 'https://vgs.edu.vn/api/media/file/24780f54394cac6897cad0d194a4c5199d3e74d6.jpg?2026-03-19T08%3A10%3A17.876Z',
+    titleColor: '#161616',
+    titleStyle: { bold: true },
+    content: `<p>Hội đồng Tuyển sinh Trường Đại học Văn Lang chính thức công bố ngưỡng đảm bảo chất lượng đầu vào (điểm sàn) cho 62 ngành đào tạo hệ đại học chính quy năm 2026.</p>
+<h2>Mức điểm sàn theo các khối ngành</h2>
+<p>• <strong>Khối ngành Khoa học Sức khỏe (Y khoa, Dược học, Răng Hàm Mặt):</strong> Áp dụng ngưỡng điểm sàn do Bộ Giáo dục & Đào tạo công bố.</p>
+<p>• <strong>Khối ngành Kinh doanh, Công nghệ, Thiết kế và Truyền thông:</strong> Điểm sàn nhận hồ sơ xét tuyển dao động từ 16.0 đến 19.0 điểm.</p>
+<p>• <strong>Các ngành năng khiếu (Kiến trúc, Thiết kế Đồ họa, Diễn viên):</strong> Thí sinh cần tham dự kỳ thi môn Năng khiếu do Văn Lang tổ chức hoặc nộp điểm từ các trường đại học tổ chức thi năng khiếu hợp lệ.</p>
+<h2>Đội ngũ tư vấn tuyển sinh 24/7</h2>
+<p>Nhà trường duy trì các kênh tư vấn trực tiếp và trực tuyến nhằm hỗ trợ thí sinh và phụ huynh điều chỉnh nguyện vọng xét tuyển tối ưu nhất.</p>`
+  },
+  {
+    id: 1,
+    title: 'Trường Đại học Văn Lang tuyển sinh đại học Văn bằng 2 hệ chính quy năm 2026',
+    category: 'TUYỂN SINH',
+    date: '16/06/2026',
+    status: 'Published',
+    thumbnail: 'https://vgs.edu.vn/api/media/file/VLU00261.jpg?2026-03-19T08%3A20%3A05.006Z',
+    titleColor: '#161616',
+    titleStyle: { bold: true },
+    content: `<p>Nhằm đáp ứng nhu cầu nâng cao kiến thức và đa dạng hóa kỹ năng nghề nghiệp trong kỷ nguyên mới, Trường Đại học Văn Lang tuyển sinh đại học Văn bằng 2 hệ chính quy năm 2026.</p>
+<h2>Thông tin tuyển sinh Văn bằng 2</h2>
+<p>• <strong>Đối tượng tuyển sinh:</strong> Thí sinh đã tốt nghiệp đại học ít nhất 01 ngành đào tạo thuộc hệ thống giáo dục quốc dân.</p>
+<p>• <strong>Thời gian đào tạo:</strong> Từ 1.5 đến 2 năm (3 đến 4 học kỳ) nhờ cơ chế xét công nhận và miễn trừ các học phần đại cương đã tích lũy.</p>
+<p>• <strong>Hình thức và thời gian học:</strong> Bố trí linh hoạt vào các buổi tối trong tuần hoặc ngày Thứ 7, Chủ nhật, thuận tiện cho người đi làm.</p>
+<p>• <strong>Bằng cấp:</strong> Bằng Cử nhân chính quy do Trường Đại học Văn Lang cấp, có giá trị pháp lý toàn quốc và quốc tế.</p>`
+  }
 ];
 
 function lsGet(key, fallback) {
@@ -58,7 +146,13 @@ export const newsApi = {
       lsSet(LS_NEWS_KEY, data); // sync cache
       return data;
     }
-    return lsGet(LS_NEWS_KEY, DEFAULT_NEWS);
+    const cached = lsGet(LS_NEWS_KEY, DEFAULT_NEWS);
+    // If cached items don't have content or standard titles, overwrite cache with DEFAULT_NEWS
+    if (!cached || cached.length < 5 || !cached.some(n => n.title.includes('thập niên mới')) || !cached[0]?.content) {
+      lsSet(LS_NEWS_KEY, DEFAULT_NEWS);
+      return DEFAULT_NEWS;
+    }
+    return cached;
   },
 
   async create(payload) {

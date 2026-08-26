@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
-const ITEMS = [
+const ITEMS_VI = [
   {
     label: "Học giả đào tạo quốc tế",
     img: "https://vgs.edu.vn/api/media/file/faculty-info-bg1.jpg?2026-03-08T12%3A44%3A05.274Z",
@@ -19,11 +20,32 @@ const ITEMS = [
   },
 ];
 
+const ITEMS_EN = [
+  {
+    label: "Internationally trained scholars",
+    img: "https://vgs.edu.vn/api/media/file/faculty-info-bg1.jpg?2026-03-08T12%3A44%3A05.274Z",
+  },
+  {
+    label: "Business leaders & industry experts",
+    img: "https://vgs.edu.vn/api/media/file/faculty-info-bg2.jpg?2026-03-08T12%3A44%3A07.718Z",
+  },
+  {
+    label: "International\u00a0 professors",
+    img: "https://vgs.edu.vn/api/media/file/faculty-info-bg3.jpg?2026-03-08T12%3A44%3A10.224Z",
+  },
+  {
+    label: "In-depth research advisors",
+    img: "https://vgs.edu.vn/api/media/file/faculty-info-bg4.jpg?2026-03-08T12%3A44%3A12.177Z",
+  },
+];
+
 // left% stagger following the diagonal edge (right-to-left as items go down)
 const ITEM_LEFT = ["43.4%", "38.5%", "33.3%", "28.6%"];
 const ITEM_TOP = ["21%", "40%", "59%", "78%"];
 
 const FacultyInfoBlock = () => {
+  const { lang } = useLanguage();
+  const ITEMS = lang === 'VI' ? ITEMS_VI : ITEMS_EN;
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   return (
@@ -135,8 +157,8 @@ const FacultyInfoBlock = () => {
               opacity: 0.9,
             }}
           >
-            <p className="mb-0">GIẢNG VIÊN:</p>
-            <p>HỌC GIẢ, CHUYÊN GIA, KIẾN TẠO</p>
+            <p className="mb-0">{lang === 'VI' ? 'GIẢNG VIÊN:' : 'FACULTY:'}</p>
+            <p>{lang === 'VI' ? 'HỌC GIẢ, CHUYÊN GIA, KIẾN TẠO' : 'SCHOLARS, EXPERTS, CREATORS'}</p>
           </div>
 
           {/* ── Title (right section) ── */}
@@ -151,7 +173,7 @@ const FacultyInfoBlock = () => {
               letterSpacing: "-0.3px",
             }}
           >
-            Mô hình giảng viên của chúng tôi kết hợp:
+            {lang === 'VI' ? 'Mô hình giảng viên của chúng tôi kết hợp:' : 'Our faculty model combines:'}
           </p>
 
           {/* ── Interactive items ── */}

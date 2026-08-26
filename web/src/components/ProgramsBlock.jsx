@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
-const PROGRAMS = [
+const PROGRAMS_VI = [
   {
     id: 1,
     title: "Global Standard Program",
@@ -70,18 +71,88 @@ const PROGRAMS = [
   },
 ];
 
+const PROGRAMS_EN = [
+  {
+    id: 1,
+    title: "Global Standard Program",
+    image:
+      "https://vgs.edu.vn/api/media/file/32a048fea10df2ffabd7427a5f1797bcfec11a47.jpg?2026-03-08T12%3A42%3A57.293Z",
+    link: "https://vgs.edu.vn/vi/academics-program-Global-Standard-Program-vi",
+    content: (
+      <>
+        <p>International standard training program:</p>
+        <p>• 70% taught in English</p>
+        <p>• International learning outcomes</p>
+        <p>• Student exchange opportunities</p>
+        <p>• Solid academic foundation combined with practical experience</p>
+        <p>
+          <br />
+        </p>
+        <p>
+          For students seeking a serious international education with broad career opportunities.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 2,
+    title: "Global Elite Program",
+    image:
+      "https://vgs.edu.vn/api/media/file/7241ed0e4e11316ac8feeb9e6f97fc286ca3dbc9.jpg?2026-03-08T12%3A42%3A59.345Z",
+    link: "https://vgs.edu.vn/vi/academics-program-Global-Elite-Program-vi",
+    content: (
+      <>
+        <p>
+          Selective, intensive training program in collaboration with strategic business partners.
+        </p>
+        <p>• Co-designed program with enterprises</p>
+        <p>• C-level instructors and mentors</p>
+        <p>• Mandatory practical graduation project</p>
+        <p>• Annual real-world challenges</p>
+        <p>• International standard benchmarks</p>
+        <p>
+          <br />
+        </p>
+        <p>For students eager to compete at the highest level — regionally and globally.</p>
+      </>
+    ),
+  },
+  {
+    id: 3,
+    title: "Global Partnership Program",
+    image:
+      "https://vgs.edu.vn/api/media/file/1fd7a2f1ebaefcc5caf17fbe2f10f8fe501d75aa.jpg?2026-03-08T12%3A43%3A01.386Z",
+    link: "https://vgs.edu.vn/vi/academics-program-Global-Partnership-Program-vi",
+    content: (
+      <>
+        <p>Partnership program with top global universities and international organizations.</p>
+        <p>Students benefit from:</p>
+        <p>• Dual exposure to two educational systems</p>
+        <p>• Student exchange pathways</p>
+        <p>• Joint research and projects</p>
+        <p>• International lecturers participating in teaching</p>
+        <p>
+          <br />
+        </p>
+        <p>For those who desire a profound global experience and cross-border expertise.</p>
+      </>
+    ),
+  },
+];
+
 const ProgramsBlock = () => {
+  const { t, lang } = useLanguage();
   const [hoveredId, setHoveredId] = useState(null);
+  const PROGRAMS = lang === 'VI' ? PROGRAMS_VI : PROGRAMS_EN;
 
   return (
-    <section className="flex flex-col gap-6 lg:gap-10 items-center pb-12 lg:pb-24 pt-10 lg:pt-[72px] w-full bg-vgs-bg-gray">
+    <section className="flex flex-col gap-6 lg:gap-10 items-center pb-24 lg:pb-32 xl:pb-40 pt-20 lg:pt-32 xl:pt-40 w-full bg-vgs-bg-gray">
       <div className="section-content container px-3 xl:px-5">
         <h6 className="animate-in fade-in zoom-in font-vlg-sans font-normal text-[24px] sm:text-[28px] lg:text-[32px] leading-snug tracking-[-0.2px] text-vgs-text-dark text-center p-3">
-          Lộ trình Học thuật tại VGS
+          {lang === 'VI' ? 'Lộ trình Học thuật tại VGS' : 'Academic Pathways at VGS'}
         </h6>
         <h4 className="font-vlg-sans w-full mx-auto max-w-4xl font-medium text-vgs-darker-red tracking-[-0.2px] text-center mt-1 mb-8 lg:mb-12">
-          VGS kiến tạo môi trường học tập đa lĩnh vực với đa dạng chương trình đào tạo dành cho
-          người học
+          {lang === 'VI' ? 'VGS kiến tạo môi trường học tập đa lĩnh vực với đa dạng chương trình đào tạo dành cho người học' : 'VGS creates a multidisciplinary learning environment with diverse training programs for learners'}
         </h4>
 
         <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 xl:gap-8 items-stretch justify-center w-full md:overflow-x-auto">
@@ -122,7 +193,7 @@ const ProgramsBlock = () => {
                       className="group/link flex items-center"
                     >
                       <span className="font-vlg-grotesk font-semibold text-[14px] sm:text-[16px] leading-[22px] tracking-[-0.18px] text-vgs-red underline">
-                        Tìm hiểu thêm về chương trình
+                        {lang === 'VI' ? 'Tìm hiểu thêm về chương trình' : 'Learn more about the program'}
                       </span>
                       <span className="flex items-center justify-center w-6 h-6 transition-transform duration-300 group-hover/link:translate-x-1">
                         <svg
@@ -205,7 +276,7 @@ const ProgramsBlock = () => {
                           className="group/link flex items-center overflow-hidden"
                         >
                           <span className="font-vlg-grotesk font-semibold text-[16px] leading-[22px] tracking-[-0.18px] text-vgs-red underline decoration-solid transition-colors duration-300 hover:text-vgs-dark-red">
-                            Tìm hiểu thêm về chương trình
+                            {lang === 'VI' ? 'Tìm hiểu thêm về chương trình' : 'Learn more about the program'}
                           </span>
                           <span className="flex items-center justify-center w-6 h-6 transition-transform duration-300 group-hover/link:translate-x-1">
                             <svg

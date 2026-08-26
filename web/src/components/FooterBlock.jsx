@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const FooterBlock = () => {
+  const { t } = useLanguage();
   return (
     <>
       <footer className="bg-[#85001C] w-full" data-name="vgs-footer">
@@ -8,7 +10,7 @@ const FooterBlock = () => {
           <div className="flex flex-col items-center justify-center w-full">
             <div className="flex items-center justify-center pb-5 w-full">
               <p className="font-vlg-display font-black text-[24px] leading-[32px] tracking-[-0.4px] text-[#FFD6D8] text-center">
-                Chuẩn mực Toàn cầu. Tinh hoa Thực tiễn
+                {t('footer.slogan')}
               </p>
             </div>
             <div className="flex flex-col gap-6 items-center w-full">
@@ -24,7 +26,7 @@ const FooterBlock = () => {
               </div>
               <div className="flex flex-col gap-2 font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white w-full">
                 <div className="flex gap-6 items-start">
-                  <span className="shrink-0 w-[70px]">Liên hệ</span>
+                  <span className="shrink-0 w-[70px]">{t('footer.contact')}</span>
                   <div>
                     <p className="mb-0">vgs.edu.vn</p>
                     <p className="mb-0">v.gs@vlu.edu.vn</p>
@@ -32,9 +34,9 @@ const FooterBlock = () => {
                   </div>
                 </div>
                 <div className="flex gap-6 items-start">
-                  <span className="shrink-0 w-[70px]">Cơ sở</span>
+                  <span className="shrink-0 w-[70px]">{t('footer.address')}</span>
                   <p className="whitespace-pre-line">
-                    69/68 Đặng Thuỳ Trâm, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh
+                    {t('footer.addressText')}
                   </p>
                 </div>
               </div>
@@ -45,28 +47,28 @@ const FooterBlock = () => {
                     className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                     href="https://vgs.edu.vn/vi/contact"
                   >
-                    Liên hệ
+                    {t('footer.contact')}
                   </a>
                   <a
                     onClick={(e) => e.preventDefault()}
                     className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                     href="https://vgs.edu.vn/vi/student-hub"
                   >
-                    Cổng Sinh viên
+                    {t('footer.studentHub')}
                   </a>
                   <a
                     onClick={(e) => e.preventDefault()}
                     className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                     href="https://vgs.edu.vn/vi/courses"
                   >
-                    Khóa học
+                    {t('footer.courses')}
                   </a>
                   <a
                     onClick={(e) => e.preventDefault()}
                     className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                     href="https://vgs.edu.vn/vi/jobs"
                   >
-                    Tuyển dụng
+                    {t('footer.jobs')}
                   </a>
                 </div>
                 <div className="flex flex-1 flex-col gap-2 items-start">
@@ -75,28 +77,28 @@ const FooterBlock = () => {
                     className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                     href="https://vgs.edu.vn/vi/privacy-policy"
                   >
-                    Chính sách bảo mật
+                    {t('footer.privacy')}
                   </a>
                   <a
                     onClick={(e) => e.preventDefault()}
                     className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                     href="https://vgs.edu.vn/vi/accessibility"
                   >
-                    Khả năng tiếp cận
+                    {t('footer.accessibility')}
                   </a>
                   <a
                     onClick={(e) => e.preventDefault()}
                     className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                     href="https://vgs.edu.vn/vi/trademark-notice"
                   >
-                    Thông báo thương hiệu
+                    {t('footer.trademark')}
                   </a>
                   <a
                     onClick={(e) => e.preventDefault()}
                     className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                     href="https://vgs.edu.vn/vi/copyright"
                   >
-                    Bản quyền
+                    {t('footer.copyright')}
                   </a>
                 </div>
               </div>
@@ -204,7 +206,7 @@ const FooterBlock = () => {
                   </a>
                 </div>
                 <p className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-[#FFD6D8]">
-                  © 2026 Đại học Văn Lang. Bảo lưu mọi quyền.
+                  {t('footer.rights')}
                 </p>
               </div>
             </div>
@@ -214,14 +216,14 @@ const FooterBlock = () => {
           <div className="max-w-[1440px] mx-auto px-8 xl:px-[60px] py-10">
             <div className="flex items-center justify-center pb-10">
               <p className="font-vlg-display font-black text-[56px] leading-[68px] tracking-[-0.4px] text-[#FFD6D8] text-center">
-                Chuẩn mực Toàn cầu. Tinh hoa Thực tiễn
+                {t('footer.slogan')}
               </p>
             </div>
             <div className="flex gap-8 items-start">
               <div className="flex-1 flex flex-col pt-8 relative border-t border-[#FFD6D8] min-w-0">
                 <div className="flex flex-col gap-2 font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white">
                   <div className="flex gap-6 items-start">
-                    <span className="w-[70px] shrink-0">Liên hệ</span>
+                    <span className="w-[70px] shrink-0">{t('footer.contact')}</span>
                     <div>
                       <p className="mb-0">vgs.edu.vn</p>
                       <p className="mb-0">v.gs@vlu.edu.vn</p>
@@ -229,14 +231,14 @@ const FooterBlock = () => {
                     </div>
                   </div>
                   <div className="flex gap-6 items-start">
-                    <span className="w-[70px] shrink-0">Cơ sở</span>
+                    <span className="w-[70px] shrink-0">{t('footer.address')}</span>
                     <p className="whitespace-pre-line">
-                      69/68 Đặng Thuỳ Trâm, Phường Bình Lợi Trung, Thành phố Hồ Chí Minh
+                      {t('footer.addressText')}
                     </p>
                   </div>
                 </div>
                 <p className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-[#FFD6D8] pt-4 mt-auto">
-                  © 2026 Đại học Văn Lang. Bảo lưu mọi quyền.
+                  {t('footer.rights')}
                 </p>
               </div>
               <div className="shrink-0 flex justify-center items-start">
@@ -255,28 +257,28 @@ const FooterBlock = () => {
                       className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                       href="https://vgs.edu.vn/vi/contact"
                     >
-                      Liên hệ
+                      {t('footer.contact')}
                     </a>
                     <a
                       onClick={(e) => e.preventDefault()}
                       className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                       href="https://vgs.edu.vn/vi/student-hub"
                     >
-                      Cổng Sinh viên
+                      {t('footer.studentHub')}
                     </a>
                     <a
                       onClick={(e) => e.preventDefault()}
                       className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                       href="https://vgs.edu.vn/vi/courses"
                     >
-                      Khóa học
+                      {t('footer.courses')}
                     </a>
                     <a
                       onClick={(e) => e.preventDefault()}
                       className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                       href="https://vgs.edu.vn/vi/jobs"
                     >
-                      Tuyển dụng
+                      {t('footer.jobs')}
                     </a>
                   </div>
                   <div className="flex flex-col gap-2 items-end">
@@ -285,28 +287,28 @@ const FooterBlock = () => {
                       className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                       href="https://vgs.edu.vn/vi/privacy-policy"
                     >
-                      Chính sách bảo mật
+                      {t('footer.privacy')}
                     </a>
                     <a
                       onClick={(e) => e.preventDefault()}
                       className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                       href="https://vgs.edu.vn/vi/accessibility"
                     >
-                      Khả năng tiếp cận
+                      {t('footer.accessibility')}
                     </a>
                     <a
                       onClick={(e) => e.preventDefault()}
                       className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                       href="https://vgs.edu.vn/vi/trademark-notice"
                     >
-                      Thông báo thương hiệu
+                      {t('footer.trademark')}
                     </a>
                     <a
                       onClick={(e) => e.preventDefault()}
                       className="font-vlg-grotesk font-medium text-[14px] leading-[20px] tracking-[0.2px] text-white hover:text-[#FFD6D8] transition-colors"
                       href="https://vgs.edu.vn/vi/copyright"
                     >
-                      Bản quyền
+                      {t('footer.copyright')}
                     </a>
                   </div>
                 </div>

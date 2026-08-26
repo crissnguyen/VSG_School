@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const StatsBlock = () => {
+  const { lang } = useLanguage();
   const swiperRef = useRef(null);
 
   const scrollLeft = () => {
@@ -17,15 +19,16 @@ const StatsBlock = () => {
 
   return (
     <>
-      <section className="relative w-full overflow-hidden pt-6 pb-10 px-4 sm:px-8 lg:px-[72px]">
+      <section className="relative w-full overflow-hidden pt-20 lg:pt-32 xl:pt-40 pb-20 lg:pb-32 xl:pb-40 px-4 sm:px-8 lg:px-[72px]">
         <div className="flex flex-col gap-6 lg:gap-10 items-center">
           <div className="flex flex-col gap-[2px] items-center text-center w-full px-2">
             <p className="font-vlg-sans text-base lg:text-[20px] leading-5 lg:leading-[24px] text-vgs-text-dark">
-              SỐ LIỆU THỰC TẾ
+              {lang === 'VI' ? 'SỐ LIỆU THỰC TẾ' : 'FACTS & FIGURES'}
             </p>
             <p className="font-vlg-sans font-medium text-[24px] sm:text-[28px] lg:text-[32px] leading-[30px] sm:leading-[34px] lg:leading-[38px] tracking-[-0.2px] text-vgs-darker-red max-w-[644px]">
-              Những con số phản ánh một cộng đồng sinh viên đa dạng, thân thiện và luôn đồng hành
-              cùng bạn.
+              {lang === 'VI'
+                ? 'Những con số phản ánh một cộng đồng sinh viên đa dạng, thân thiện và luôn đồng hành cùng bạn.'
+                : 'Numbers reflecting a diverse, friendly student community that is always with you.'}
             </p>
           </div>
           <div className="flex flex-col gap-4 items-end w-full">
@@ -67,7 +70,7 @@ const StatsBlock = () => {
                     </div>
                     <div className="relative z-10 flex flex-col gap-1 items-start text-white w-full max-w-[280px]">
                       <h4 className="font-vlg-sans font-semibold leading-tight tracking-[-0.2px] min-w-full">
-                        Chương trình 100% được thiết kế theo tiêu chuẩn quốc tế
+                        {lang === 'VI' ? 'Chương trình 100% được thiết kế theo tiêu chuẩn quốc tế' : '100% programs designed to international standards'}
                       </h4>
                       <p className="font-vlg-sans text-[24px] leading-[30px] tracking-[-0.15px] w-full max-w-[269px]"></p>
                     </div>
@@ -97,10 +100,10 @@ const StatsBlock = () => {
                     </div>
                     <div className="relative z-10 flex flex-col gap-2">
                       <h4 className="font-vlg-sans font-bold text-[22px] leading-[26px] tracking-[-0.3px] text-white">
-                        Hơn 300 đối tác
+                        {lang === 'VI' ? 'Hơn 300 đối tác' : 'Over 300 partners'}
                       </h4>
                       <p className="font-vlg-sans text-[14px] leading-[18px] text-white/90">
-                        đồng kiến tạo chương trình học
+                        {lang === 'VI' ? 'đồng kiến tạo chương trình học' : 'co-creating academic programs'}
                       </p>
                     </div>
                   </div>
@@ -115,7 +118,7 @@ const StatsBlock = () => {
                         className="font-vlg-sans font-semibold text-[20px] leading-[24px] tracking-[-0.2px]"
                         style={{ color: "#B91C1C" }}
                       >
-                        95% sinh viên có việc làm sau tốt nghiệp
+                        {lang === 'VI' ? '95% sinh viên có việc làm sau tốt nghiệp' : '95% employed after graduation'}
                       </h4>
                     </div>
                     <div className="py-4" style={{ borderTop: "1px solid #B91C1C" }}>
@@ -123,7 +126,7 @@ const StatsBlock = () => {
                         className="font-vlg-sans font-semibold text-[20px] leading-[24px] tracking-[-0.2px]"
                         style={{ color: "#B91C1C" }}
                       >
-                        6000+ sinh viên quốc tế
+                        {lang === 'VI' ? '6000+ sinh viên quốc tế' : '6000+ international students'}
                       </h4>
                     </div>
                     <div className="pt-4" style={{ borderTop: "1px solid #B91C1C" }}>
@@ -131,7 +134,7 @@ const StatsBlock = () => {
                         className="font-vlg-sans font-semibold text-[20px] leading-[24px] tracking-[-0.2px]"
                         style={{ color: "#B91C1C" }}
                       >
-                        50% Sinh viên làm cho các công ty toàn cầu và đa quốc gia
+                        {lang === 'VI' ? '50% Sinh viên làm cho các công ty toàn cầu và đa quốc gia' : '50% students working for global/MNCs'}
                       </h4>
                     </div>
                   </div>
@@ -145,7 +148,7 @@ const StatsBlock = () => {
                       className="absolute inset-0 w-full h-full pointer-events-none"
                     />
                     <p className="relative z-10 font-vlg-sans text-[24px] leading-[30px] tracking-[-0.15px] text-white w-full max-w-[291px]">
-                      Khối ngành đẳng cấp quốc tế
+                      {lang === 'VI' ? 'Khối ngành đẳng cấp quốc tế' : 'World-class faculties'}
                     </p>
                     <div className="relative z-10 flex flex-col items-start w-full ">
                       <h4 className="font-vlg-sans font-semibold leading-tight tracking-[-0.2px] text-white w-full whitespace-pre-wrap">
@@ -154,7 +157,7 @@ const StatsBlock = () => {
                     </div>
                     <div className="relative z-10 flex flex-col items-start w-full border-t-[0.5px] border-white pt-3">
                       <h4 className="font-vlg-sans font-semibold leading-tight tracking-[-0.2px] text-white w-full whitespace-pre-wrap">
-                        Art &amp; Design #69 Thế Giới
+                        {lang === 'VI' ? 'Art & Design #69 Thế Giới' : 'Art & Design #69 Worldwide'}
                       </h4>
                     </div>
                   </div>
@@ -182,24 +185,18 @@ const StatsBlock = () => {
                     <div className="relative z-10 flex flex-col gap-5 pt-2">
                       <div className="flex flex-col gap-1 items-start text-white w-full max-w-[280px]">
                         <h4 className="font-vlg-sans font-bold text-[24px] leading-tight tracking-[-0.2px] w-full">
-                          Hơn 200 phòng học
+                          {lang === 'VI' ? 'Hơn 200 phòng học' : 'Over 200 classrooms'}
                         </h4>
-                        <h6 className="font-vlg-sans text-[15px] leading-snug tracking-[-0.15px] w-full max-w-[269px]">
-                          với hội trường sức chứa gần
-                          <br />
-                          2000 người
+                        <h6 className="font-vlg-sans text-[15px] leading-snug tracking-[-0.15px] w-full max-w-[269px]"
+                          dangerouslySetInnerHTML={{ __html: lang === 'VI' ? 'với hội trường sức chứa gần<br/>2000 người' : 'with halls capacity nearly<br/>2000 people' }}>
                         </h6>
                       </div>
                       <div className="flex flex-col gap-2 items-start text-white w-full max-w-[280px] border-t-[0.5px] border-white/50 pt-5">
-                        <h4 className="font-vlg-sans font-bold text-[24px] leading-tight tracking-[-0.2px] w-full">
-                          400 phòng thực
-                          <br />
-                          hành - sáng tạo
+                        <h4 className="font-vlg-sans font-bold text-[24px] leading-tight tracking-[-0.2px] w-full"
+                          dangerouslySetInnerHTML={{ __html: lang === 'VI' ? '400 phòng thực<br/>hành - sáng tạo' : '400 practice<br/>creative rooms' }}>
                         </h4>
-                        <h6 className="font-vlg-sans text-[15px] leading-snug tracking-[-0.15px] w-full max-w-[269px]">
-                          phát huy thế mạnh cơ sở vật chất
-                          <br />
-                          chuẩn quốc tế
+                        <h6 className="font-vlg-sans text-[15px] leading-snug tracking-[-0.15px] w-full max-w-[269px]"
+                          dangerouslySetInnerHTML={{ __html: lang === 'VI' ? 'phát huy thế mạnh cơ sở vật chất<br/>chuẩn quốc tế' : 'promoting strengths in<br/>international standard facilities' }}>
                         </h6>
                       </div>
                     </div>
@@ -209,10 +206,10 @@ const StatsBlock = () => {
                   <div className="bg-vgs-bg-gray flex flex-col items-start justify-between h-[394px] w-[280px] sm:w-[310px] lg:w-[340px] shrink-0 rounded-sm overflow-clip px-5 py-4">
                     <div className="flex flex-col gap-1 items-start w-full max-w-[280px]">
                       <h4 className="font-vlg-sans font-semibold leading-snug tracking-[-0.2px] text-black min-w-full">
-                        Gần 1 thập kỷ
+                        {lang === 'VI' ? 'Gần 1 thập kỷ' : 'Nearly 1 decade'}
                       </h4>
                       <h6 className="font-vlg-sans text-[24px] leading-snug tracking-[-0.15px] text-black w-full max-w-[269px]">
-                        phát triển và đạt được kiểm định chuẩn Quốc tế
+                        {lang === 'VI' ? 'phát triển và đạt được kiểm định chuẩn Quốc tế' : 'developing and achieving International accreditation'}
                       </h6>
                     </div>
                     <div className="relative w-full h-[142px] mix-blend-multiply">
@@ -257,10 +254,10 @@ const StatsBlock = () => {
                     <div className="relative z-10 flex flex-col justify-between h-full w-full pt-2">
                       <div className="flex flex-col gap-1 items-start text-white w-full max-w-[280px]">
                         <h4 className="font-vlg-sans font-bold text-[24px] leading-tight tracking-[-0.2px] w-full">
-                          Hạng 7 tại Việt Nam
+                          {lang === 'VI' ? 'Hạng 7 tại Việt Nam' : 'Ranked 7th in Vietnam'}
                         </h4>
                         <h6 className="font-vlg-sans text-[15px] leading-snug tracking-[-0.15px] w-full max-w-[269px]">
-                          Đại học phát triển bền vững
+                          {lang === 'VI' ? 'Đại học phát triển bền vững' : 'Sustainable development university'}
                         </h6>
                       </div>
                       <div className="flex gap-2 items-center text-white w-full max-w-[280px]">
@@ -302,12 +299,10 @@ const StatsBlock = () => {
                     <div className="relative z-10 flex flex-col justify-between h-full w-full pt-2">
                       <div className="flex flex-col gap-1 items-start text-white w-full max-w-[280px]">
                         <h4 className="font-vlg-sans font-bold text-[24px] leading-tight tracking-[-0.2px] w-full">
-                          Hạng 199 Châu Á
+                          {lang === 'VI' ? 'Hạng 199 Châu Á' : 'Ranked 199 in Asia'}
                         </h4>
-                        <h6 className="font-vlg-sans text-[15px] leading-snug tracking-[-0.15px] w-full max-w-[269px]">
-                          Đại học hàng đầu châu Á về Danh
-                          <br />
-                          tiếng học thuật
+                        <h6 className="font-vlg-sans text-[15px] leading-snug tracking-[-0.15px] w-full max-w-[269px]"
+                          dangerouslySetInnerHTML={{ __html: lang === 'VI' ? 'Đại học hàng đầu châu Á về Danh<br/>tiếng học thuật' : 'Top university in Asia for<br/>Academic reputation' }}>
                         </h6>
                       </div>
                       <div className="flex gap-2 items-center text-white w-full max-w-[280px]">

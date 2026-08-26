@@ -1,22 +1,49 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import HeaderBlock from "../../components/HeaderBlock";
 import FooterBlock from "../../components/FooterBlock";
 import { newsApi } from '../../services/api';
 import NewsContent from "./NewsContent";
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const NewsPage = ({ onNavigateHome }) => {
+  const { t } = useLanguage();
   const [newsList, setNewsList] = useState([]);
   const [selectedNews, setSelectedNews] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  // Fetch from backend (API first, fallback to localStorage in api.js)
   useEffect(() => {
-    newsApi.getAll().then(data => setNewsList(data)).catch(console.error);
+    // Scroll to top on mount
+    window.scrollTo(0, 0);
+
+    newsApi.getAll()
+      .then(data => setNewsList(data))
+      .catch(console.error)
+      .finally(() => setLoading(false));
   }, []);
 
-  // Filter only published news, sort by newest (highest id)
-  const publishedNews = [...newsList]
-    .filter(n => n.status !== 'Draft')
-    .sort((a, b) => b.id - a.id);
+  // Memoize derived data to avoid re-computing on every render
+  const publishedNews = useMemo(() =>
+    [...newsList]
+      .filter(n => n.status !== 'Draft')
+      .sort((a, b) => b.id - a.id),
+    [newsList]
+  );
+  const featuredNews = publishedNews[0] || null;
+  const sideNews = publishedNews.slice(1, 5);
+  const relatedNews = useMemo(() =>
+    publishedNews.filter((n) => n.id !== selectedNews?.id),
+    [publishedNews, selectedNews]
+  );
+
+  const handleSelectNews = useCallback((news) => {
+    setSelectedNews(news);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleBack = useCallback(() => {
+    setSelectedNews(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   return (
     <div className="vgs-page">
@@ -30,13 +57,13 @@ const NewsPage = ({ onNavigateHome }) => {
             {/* Back button */}
             <div className="container mx-auto max-w-4xl px-3 mb-4">
               <button
-                onClick={() => { setSelectedNews(null); window.scrollTo(0, 0); }}
+                onClick={handleBack}
                 className="flex items-center gap-1.5 text-sm font-vlg-grotesk font-medium text-gray-500 hover:text-vgs-darker-red transition-colors group"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:-translate-x-0.5">
                   <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-                Tin tức
+                {t('news.categoryNews')}
               </button>
             </div>
 
@@ -49,15 +76,15 @@ const NewsPage = ({ onNavigateHome }) => {
                   </time>
                   <div className="flex flex-wrap justify-center gap-2 mt-3">
                     <span className="px-3 py-1 bg-vgs-bg-gray rounded-full text-[10px] leading-4 font-vlg-grotesk font-medium text-vgs-text-dark">
-                      {selectedNews.category || 'Tin Tức'}
+                      {selectedNews.category || t('news.categoryNews')}
                     </span>
                   </div>
                 </div>
 
                 <h1 
-                  className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight text-vgs-darker-red mb-4"
+                  className="text-2xl md:text-3xl lg:text-4xl font-bold leading-snug text-vgs-darker-red mb-2 max-w-3xl"
                   style={{
-                    color: selectedNews.titleColor || '#690013', // default vgs-darker-red
+                    color: selectedNews.titleColor || '#690013',
                     fontWeight: selectedNews.titleStyle?.bold ? '700' : '600',
                     fontStyle: selectedNews.titleStyle?.italic ? 'italic' : 'normal',
                     textTransform: selectedNews.titleStyle?.uppercase ? 'uppercase' : 'none'
@@ -65,22 +92,23 @@ const NewsPage = ({ onNavigateHome }) => {
                 >
                   {selectedNews.title}
                 </h1>
-                
-                {/* We don't have an excerpt field, so we omit the summary paragraph or use a default one */}
               </div>
 
               {/* Hero Image */}
-              <div className="max-w-[960px] mx-auto px-4 mb-4">
-                <div className="relative border shadow-sm rounded-sm overflow-hidden aspect-video">
-                  {selectedNews.thumbnail ? (
-                    <img
-                      src={selectedNews.thumbnail}
-                      alt={selectedNews.title}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-500">
-                      Không có ảnh đại diện
+              <div className="w-full mx-auto px-4 mt-6 mb-6" style={{ maxWidth: "800px" }}>
+                <div className="relative border border-gray-100 shadow-md rounded-2xl overflow-hidden aspect-[16/9.5]">
+                    {selectedNews.thumbnail ? (
+                      <img
+                        src={selectedNews.thumbnail}
+                        alt={selectedNews.title}
+                        className="w-full h-full object-cover object-center opacity-0 transition-opacity duration-500"
+                        onLoad={(e) => e.target.classList.remove('opacity-0')}
+                        fetchpriority="high"
+                        decoding="async"
+                      />
+                    ) : (
+                    <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-500 text-sm">
+                      {t('news.noImage')}
                     </div>
                   )}
                 </div>
@@ -110,6 +138,25 @@ const NewsPage = ({ onNavigateHome }) => {
                   <div className="relative">
                     <style>{`
                       .news-content-wrapper b, .news-content-wrapper strong { color: inherit !important; }
+                      .news-content-wrapper img {
+                        max-width: 100% !important;
+                        height: auto !important;
+                        border-radius: 12px !important;
+                        margin: 2rem auto !important;
+                        display: block !important;
+                        box-shadow: 0 4px 20px rgba(0,0,0,0.06) !important;
+                      }
+                      .news-content-wrapper p {
+                        margin-bottom: 1.25rem !important;
+                        font-size: 1.1rem !important;
+                        line-height: 1.8 !important;
+                      }
+                      .news-content-wrapper h2, .news-content-wrapper h3 {
+                        margin-top: 2rem !important;
+                        margin-bottom: 1rem !important;
+                        font-weight: 700 !important;
+                        color: #161616 !important;
+                      }
                     `}</style>
                     <div 
                       className="prose prose-lg max-w-none news-content-wrapper"
@@ -123,11 +170,11 @@ const NewsPage = ({ onNavigateHome }) => {
 
                 <div className="mt-10 pt-6 border-t border-gray-200">
                   <p className="text-[10px] leading-4 font-vlg-grotesk font-medium text-gray-400 uppercase tracking-widest mb-3">
-                    Thẻ bài viết
+                    {t('news.tags')}
                   </p>
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="text-sm font-vlg-grotesk text-vgs-text-dark underline underline-offset-2">
-                      {selectedNews.category || 'Tin Tức'}
+                      {selectedNews.category || t('news.categoryNews')}
                     </span>
                   </div>
                 </div>
@@ -142,38 +189,39 @@ const NewsPage = ({ onNavigateHome }) => {
                 <aside className="w-full shrink-0">
                   <div className="border-t border-gray-200 pt-4">
                     <strong className="text-base font-vlg-grotesk font-medium text-gray-400 uppercase tracking-widest">
-                      BÀI ĐỌC THÊM
+                      {t('news.readMore')}
                     </strong>
                     <div className="flex flex-col gap-6 mt-3">
-                      {/* Related News Card */}
-                      {displayNews.filter(n => n.id !== selectedNews.id).slice(0, 2).map((relatedNews) => (
+                      {relatedNews.slice(0, 2).map((relatedItem) => (
                         <a 
-                          key={relatedNews.id} 
+                          key={relatedItem.id} 
                           className="group block" 
                           href="#"
                           onClick={(e) => {
                             e.preventDefault();
-                            setSelectedNews(relatedNews);
+                            setSelectedNews(relatedItem);
                             window.scrollTo(0, 0);
                           }}
                         >
                           <div className="relative rounded-sm overflow-hidden mb-3 aspect-[16/10]">
-                            {relatedNews.thumbnail ? (
+                            {relatedItem.thumbnail ? (
                               <img
-                                src={relatedNews.thumbnail}
+                                src={relatedItem.thumbnail}
                                 alt=""
-                                className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                                className="object-cover w-full h-full transition-all duration-500 group-hover:scale-105 opacity-0"
+                                onLoad={(e) => e.target.classList.remove('opacity-0')}
+                                decoding="async"
                               />
                             ) : (
-                              <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-500 text-xs">Không có ảnh</div>
+                              <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-500 text-xs">{t('news.noImage')}</div>
                             )}
                           </div>
                           <h6 className="text-black group-hover:text-vgs-darker-red font-medium transition-colors mb-2 line-clamp-2 text-sm">
-                            {relatedNews.title}
+                            {relatedItem.title}
                           </h6>
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="px-2.5 py-0.5 bg-gray-100 rounded-full text-[10px] leading-4 font-vlg-grotesk font-medium text-gray-500">
-                              {relatedNews.category || 'Tin Tức'}
+                              {relatedItem.category || t('news.categoryNews')}
                             </span>
                           </div>
                         </a>
@@ -184,84 +232,192 @@ const NewsPage = ({ onNavigateHome }) => {
               </div>
             </div>
           </article>
-        ) : (
-          <>
-            {/* Header Section */}
-            <section className="bg-vgs-darker-red text-white py-16 lg:py-24 text-center">
-              <div className="container mx-auto px-4">
-                <h1 className="text-4xl md:text-5xl font-bold font-vlg-sans mb-4">
-                  Tin Tức & Sự Kiện
-                </h1>
-                <p className="text-lg opacity-80 font-vlg-grotesk max-w-2xl mx-auto">
-                  Cập nhật những thông tin mới nhất về tuyển sinh, học thuật và các hoạt động phong trào tại Van Lang Global School.
-                </p>
-              </div>
-            </section>
-
-            {/* News Grid Section */}
-            <section className="py-12 lg:py-20">
-              <div className="container mx-auto max-w-7xl px-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {publishedNews.map((news) => (
-                    <a
-                      key={news.id}
-                      href="#"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        setSelectedNews(news);
-                        window.scrollTo(0, 0);
-                      }}
-                      className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 group flex flex-col h-full"
-                    >
-                      <div className="relative aspect-video overflow-hidden bg-gray-100 flex-shrink-0">
-                        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-center justify-center">
-                          <span className="text-white font-medium px-4 py-2 border-2 border-white rounded-full">Đọc tiếp</span>
-                        </div>
-                        {news.thumbnail ? (
-                          <img
-                            src={news.thumbnail}
-                            alt={news.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-gray-400 font-medium">
-                            Không có ảnh
-                          </div>
-                        )}
+        ) : loading ? (
+          /* Skeleton Loading */
+          <section className="py-8 lg:py-12">
+            <div className="container mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+              <div className="h-8 bg-gray-200 rounded-lg w-64 mb-6 animate-pulse" />
+              <div style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
+                {/* Featured skeleton */}
+                <div style={{ flex: "0 0 56%" }}>
+                  <div style={{ width: "100%", aspectRatio: "16/9", borderRadius: "16px", background: "#e5e7eb" }} className="animate-pulse" />
+                  <div className="mt-3 space-y-2">
+                    <div className="h-3 bg-gray-200 rounded w-24 animate-pulse" />
+                    <div className="h-5 bg-gray-200 rounded w-full animate-pulse" />
+                    <div className="h-5 bg-gray-200 rounded w-4/5 animate-pulse" />
+                  </div>
+                </div>
+                {/* Side skeleton */}
+                <div style={{ flex: "0 0 44%", display: "flex", flexDirection: "column", gap: "14px" }}>
+                  {[1,2,3,4].map(i => (
+                    <div key={i} style={{ display: "flex", gap: "14px", alignItems: "center" }}>
+                      <div style={{ width: "120px", aspectRatio: "4/3", borderRadius: "10px", background: "#e5e7eb", flexShrink: 0 }} className="animate-pulse" />
+                      <div style={{ flex: 1 }} className="space-y-2">
+                        <div className="h-3 bg-gray-200 rounded w-20 animate-pulse" />
+                        <div className="h-4 bg-gray-200 rounded w-full animate-pulse" />
+                        <div className="h-4 bg-gray-200 rounded w-3/4 animate-pulse" />
                       </div>
-                      
-                      <div className="p-6 flex flex-col flex-1">
-                        <div className="flex items-center gap-3 mb-3">
-                          <span className="bg-vgs-red/10 text-vgs-red px-3 py-1 rounded-full text-xs font-bold font-vlg-grotesk uppercase tracking-wider">
-                            {news.category || 'Tin Tức'}
-                          </span>
-                          <span className="text-gray-500 text-sm font-vlg-grotesk">
-                            {news.date}
-                          </span>
-                        </div>
-                        
-                        <h3 
-                          className="text-xl leading-snug mb-4 group-hover:text-vgs-red transition-colors line-clamp-3"
-                          style={{
-                            color: news.titleColor || '#111827',
-                            fontWeight: news.titleStyle?.bold ? '700' : '500',
-                            fontStyle: news.titleStyle?.italic ? 'italic' : 'normal',
-                            textTransform: news.titleStyle?.uppercase ? 'uppercase' : 'none'
-                          }}
-                        >
-                          {news.title}
-                        </h3>
-                        
-                        <div className="mt-auto">
-                          <div className="w-12 h-1 bg-gray-200 group-hover:bg-vgs-red transition-colors duration-300"></div>
-                        </div>
-                      </div>
-                    </a>
+                    </div>
                   ))}
                 </div>
               </div>
+            </div>
+          </section>
+        ) : (
+            <section className="py-8 lg:py-12">
+              <div className="container mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+                <div className="flex items-center justify-between gap-6 mb-6 pb-4 border-b border-gray-100">
+                  <h1 className="text-xl sm:text-2xl lg:text-3xl font-vlg-sans font-extrabold tracking-tight text-[#111827]">
+                    {t('news.title')}
+                  </h1>
+                  <button
+                    type="button"
+                    onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
+                    className="hidden md:block text-right text-[1.2rem] lg:text-[1.5rem] leading-[1.05] font-vlg-sans font-bold tracking-[-0.03em] text-[#161616] hover:text-vgs-red transition-colors max-w-[360px]"
+                  >
+                    {t('news.viewAll')}
+                  </button>
+                </div>
+
+                {featuredNews ? (
+                  <div style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
+                    <a
+                      href="#"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleSelectNews(featuredNews);
+                      }}
+                      style={{ flex: "0 0 56%", minWidth: 0, display: "block", textDecoration: "none" }}
+                      className="group"
+                    >
+                      <div style={{ width: "100%", aspectRatio: "16/9", overflow: "hidden", borderRadius: "16px", background: "#f3f4f6" }}>
+                        {featuredNews.thumbnail ? (
+                          <img
+                            src={featuredNews.thumbnail}
+                            alt={featuredNews.title}
+                            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.6s ease, opacity 0.5s ease" }}
+                            className="group-hover:scale-[1.04] opacity-0"
+                            onLoad={(e) => e.target.classList.remove('opacity-0')}
+                            fetchpriority="high"
+                            decoding="async"
+                          />
+                        ) : (
+                          <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "#9ca3af", fontSize: "13px" }}>
+                            {t('news.noImage')}
+                          </div>
+                        )}
+                      </div>
+
+                      <div style={{ padding: "12px 4px 4px" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+                          <span style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#e31d33" }}>
+                            {featuredNews.category || t('news.categoryNews')}
+                          </span>
+                          <span style={{ color: "#d1d5db" }}>•</span>
+                          <time style={{ fontSize: "11px", color: "#6b7280", fontWeight: 500 }}>{featuredNews.date}</time>
+                        </div>
+                        <h2
+                          style={{
+                            fontSize: "clamp(1.1rem, 2vw, 1.4rem)",
+                            fontWeight: featuredNews.titleStyle?.bold ? '700' : '700',
+                            lineHeight: 1.35,
+                            letterSpacing: "-0.02em",
+                            color: featuredNews.titleColor || '#111827',
+                            fontStyle: featuredNews.titleStyle?.italic ? 'italic' : 'normal',
+                            textTransform: featuredNews.titleStyle?.uppercase ? 'uppercase' : 'none',
+                            margin: 0,
+                            transition: "color 0.25s"
+                          }}
+                          className="group-hover:text-vgs-red"
+                        >
+                          {featuredNews.title}
+                        </h2>
+                      </div>
+                    </a>
+
+                    <div style={{ flex: "0 0 44%", minWidth: 0, display: "flex", flexDirection: "column" }}>
+                      {sideNews.map((news, index) => (
+                        <div
+                          key={news.id}
+                          style={{ borderTop: index === 0 ? "none" : "1px solid #f3f4f6", padding: index === 0 ? "0 0 24px" : "24px 0" }}
+                        >
+                          <a
+                            href="#"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleSelectNews(news);
+                            }}
+                            style={{ display: "flex", gap: "20px", alignItems: "center", textDecoration: "none" }}
+                            className="group"
+                          >
+                            <div style={{ width: "160px", aspectRatio: "4/3", borderRadius: "10px", overflow: "hidden", background: "#f3f4f6", flexShrink: 0 }}>
+                              {news.thumbnail ? (
+                                <img
+                                  src={news.thumbnail}
+                                  alt={news.title}
+                                  style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.4s ease, opacity 0.5s ease" }}
+                                  className="group-hover:scale-105 opacity-0"
+                                  onLoad={(e) => e.target.classList.remove('opacity-0')}
+                                  decoding="async"
+                                />
+                              ) : (
+                                <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "#9ca3af", fontSize: "11px" }}>
+                                  {t('news.noImage')}
+                                </div>
+                              )}
+                            </div>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px", flexWrap: "wrap" }}>
+                                <span style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#e31d33" }}>
+                                  {news.category || t('news.categoryAdmissions')}
+                                </span>
+                                <span style={{ color: "#d1d5db", fontSize: "11px" }}>•</span>
+                                <time style={{ fontSize: "11px", color: "#9ca3af", fontWeight: 500 }}>{news.date}</time>
+                              </div>
+                              <h3
+                                style={{
+                                  fontSize: "15px",
+                                  fontWeight: 700,
+                                  lineHeight: 1.5,
+                                  color: news.titleColor || '#111827',
+                                  fontStyle: news.titleStyle?.italic ? 'italic' : 'normal',
+                                  textTransform: news.titleStyle?.uppercase ? 'uppercase' : 'none',
+                                  margin: 0,
+                                  display: "-webkit-box",
+                                  WebkitLineClamp: 2,
+                                  WebkitBoxOrient: "vertical",
+                                  overflow: "hidden",
+                                  transition: "color 0.25s"
+                                }}
+                                className="group-hover:text-vgs-red"
+                              >
+                                {news.title}
+                              </h3>
+                            </div>
+                          </a>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="rounded-3xl border border-dashed border-gray-300 bg-white/70 px-6 py-16 text-center text-gray-500">
+                    {t('news.noNews')}
+                  </div>
+                )}
+
+                {publishedNews.length > 4 ? (
+                  <div className="mt-10 lg:hidden">
+                    <button
+                      type="button"
+                      onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
+                      className="text-left text-xl leading-tight font-vlg-sans font-bold tracking-[-0.03em] text-[#161616] hover:text-vgs-red transition-colors"
+                    >
+                      {t('news.viewAll')}
+                    </button>
+                  </div>
+                ) : null}
+              </div>
             </section>
-          </>
         )}
       </main>
 
@@ -271,11 +427,13 @@ const NewsPage = ({ onNavigateHome }) => {
 };
 
 // Share Widget Component
-const ShareWidget = () => (
-  <aside className="w-full shrink-0 flex flex-col gap-5 items-center lg:items-start">
+const ShareWidget = () => {
+  const { t } = useLanguage();
+  return (
+    <aside className="w-full shrink-0 flex flex-col gap-5 items-center lg:items-start">
     <div className="flex flex-col gap-2 items-start">
       <p className="text-base w-full text-center lg:text-left font-vlg-grotesk font-medium text-vgs-text-dark uppercase tracking-[-0.18px]">
-        CHIA SẺ BÀI VIẾT
+        {t('news.share')}
       </p>
       <div className="flex items-center gap-1">
         <button className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors">
@@ -308,6 +466,7 @@ const ShareWidget = () => (
       </div>
     </div>
   </aside>
-);
+  );
+};
 
 export default NewsPage;

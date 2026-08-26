@@ -1,7 +1,27 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid }) => {
+  const { lang, changeLanguage, t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(isSolid || false);
+  const [isLangOpen, setIsLangOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const langRef = useRef(null);
+  const searchRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (langRef.current && !langRef.current.contains(event.target)) {
+        setIsLangOpen(false);
+      }
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
+        setIsSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     if (isSolid) return; // If forced solid, don't change on scroll
@@ -27,8 +47,8 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 shadow-sm ${isScrolled ? "bg-white" : "bg-white lg:bg-white/0 lg:shadow-none"}`}
       >
-        <div className="flex items-center lg:items-start justify-between h-14 lg:h-15 max-w-[1440px] mx-auto px-4 lg:px-8 xl:px-12">
-          <div className="hidden lg:flex items-start w-[500px] gap-[28px] pt-[19px]">
+        <div className="flex items-center lg:items-start justify-between h-14 lg:h-15 max-w-[1440px] mx-auto px-4 lg:px-8 xl:px-12 relative">
+          <div className="hidden lg:flex items-start flex-1 gap-4 lg:gap-6 xl:gap-[28px] pt-[19px]">
             <a
               onClick={(e) => {
                 e.preventDefault();
@@ -41,7 +61,7 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
                 <span
                   className={`font-vlg-grotesk font-semibold text-[16px] leading-[22px] tracking-[-0.18px] text-center transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
                 >
-                  Giới thiệu VGS
+                  {t('header.about')}
                 </span>
               </div>
               <div className="flex items-center justify-center w-full">
@@ -57,7 +77,7 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
                 <span
                   className={`font-vlg-grotesk font-semibold text-[16px] leading-[22px] tracking-[-0.18px] text-center transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
                 >
-                  Học thuật
+                  {t('header.academics')}
                 </span>
               </div>
               <div className="flex items-center justify-center w-full">
@@ -73,7 +93,7 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
                 <span
                   className={`font-vlg-grotesk font-semibold text-[16px] leading-[22px] tracking-[-0.18px] text-center transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
                 >
-                  Đăng ký tuyển sinh
+                  {t('header.admissions')}
                 </span>
               </div>
               <div className="flex items-center justify-center w-full">
@@ -89,7 +109,7 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
                 <span
                   className={`font-vlg-grotesk font-semibold text-[16px] leading-[22px] tracking-[-0.18px] text-center transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
                 >
-                  Hội Đồng &amp; Đối Tác Toàn Cầu
+                  {t('header.partners')}
                 </span>
               </div>
               <div className="flex items-center justify-center w-full">
@@ -108,7 +128,7 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
               </svg>
             </button>
           </div>
-          <div className="flex items-start justify-center pt-[8px] shrink-0 relative z-10">
+          <div className="absolute left-1/2 -translate-x-1/2 top-0 flex items-start justify-center pt-[8px] shrink-0 z-10">
             <a 
               onClick={(e) => {
                 e.preventDefault();
@@ -141,7 +161,7 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
               />
             </a>
           </div>
-          <div className="hidden lg:flex items-start justify-end w-[500px] gap-[28px] pt-[9px]">
+          <div className="hidden lg:flex items-start justify-end flex-1 gap-4 lg:gap-6 xl:gap-[28px] pt-[9px]">
             <a
               onClick={(e) => e.preventDefault()}
               className="group/nav flex flex-col items-center justify-between shrink-0 cursor-pointer h-full pt-[10px]"
@@ -151,7 +171,7 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
                 <span
                   className={`font-vlg-grotesk font-semibold text-[16px] leading-[22px] tracking-[-0.18px] text-center transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
                 >
-                  Nghiên cứu khoa học
+                  {t('header.research')}
                 </span>
               </div>
               <div className="flex items-center justify-center w-full">
@@ -167,7 +187,7 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
                 <span
                   className={`font-vlg-grotesk font-semibold text-[16px] leading-[22px] tracking-[-0.18px] text-center transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
                 >
-                  Đời sống
+                  {t('header.life')}
                 </span>
               </div>
               <div className="flex items-center justify-center w-full">
@@ -186,32 +206,71 @@ const HeaderBlock = ({ onNavigateNews, onNavigateAdmin, onNavigateHome, isSolid 
                 <span
                   className={`font-vlg-grotesk font-semibold text-[16px] leading-[22px] tracking-[-0.18px] text-center transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
                 >
-                  Tin tức
+                  {t('header.news')}
                 </span>
               </div>
               <div className="flex items-center justify-center w-full">
                 <div className="bg-vgs-red h-[2px] transition-all duration-300 w-0 group-hover/nav:w-full"></div>
               </div>
             </a>
-            <div className="relative flex items-center pt-[10px] shrink-0">
-              <button className="flex items-center cursor-pointer" aria-label="Switch language">
+            <div className="relative flex items-center pt-[10px] shrink-0" ref={langRef}>
+              <button 
+                className="flex items-center cursor-pointer" 
+                aria-label="Switch language"
+                onClick={() => setIsLangOpen(!isLangOpen)}
+              >
                 <span
                   className={`font-vlg-grotesk font-semibold text-[16px] leading-[20px] tracking-[0.2px] transition-colors duration-300 ${isScrolled ? "text-black" : "text-white"}`}
                 >
-                  VI
+                  {lang}
                 </span>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="shrink-0">
                   <path
                     d="M6 7.4L0 1.4L1.4 0L6 4.6L10.6 0L12 1.4L6 7.4Z"
-                    className="transition-all duration-300 "
+                    className={`transition-all duration-300 ${isLangOpen ? 'rotate-180' : ''}`}
                     fill={isScrolled ? "black" : "white"}
                     transform="translate(6 8.3)"
                   />
                 </svg>
               </button>
+              {isLangOpen && (
+                <div className="absolute top-full right-0 mt-2 bg-white shadow-lg rounded-md overflow-hidden min-w-[80px] border border-gray-100 z-50">
+                  <button 
+                    className={`w-full text-center px-4 py-2 text-sm font-vlg-grotesk hover:bg-gray-50 transition-colors ${lang === 'VI' ? 'font-bold text-vgs-red' : 'text-gray-700'}`}
+                    onClick={() => { changeLanguage('VI'); setIsLangOpen(false); }}
+                  >
+                    VI
+                  </button>
+                  <button 
+                    className={`w-full text-center px-4 py-2 text-sm font-vlg-grotesk hover:bg-gray-50 transition-colors ${lang === 'EN' ? 'font-bold text-vgs-red' : 'text-gray-700'}`}
+                    onClick={() => { changeLanguage('EN'); setIsLangOpen(false); }}
+                  >
+                    EN
+                  </button>
+                </div>
+              )}
             </div>
-            <div className="flex items-start py-[10px] shrink-0">
-              <button className="shrink-0 cursor-pointer" aria-label="Search">
+            <div className="relative flex items-center py-[10px] shrink-0" ref={searchRef}>
+              <div className={`overflow-hidden transition-all duration-300 flex items-center ${isSearchOpen ? 'w-48 md:w-56 opacity-100 mr-3' : 'w-0 opacity-0'}`}>
+                <input 
+                  type="text" 
+                  placeholder={t('header.search')}
+                  className={`w-full px-4 py-1.5 text-sm border rounded-full focus:outline-none transition-colors ${isScrolled ? 'border-gray-200 bg-white text-black focus:border-vgs-red' : 'border-white/40 bg-white/10 text-white placeholder:text-white/70 focus:border-white'}`}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      setIsSearchOpen(false);
+                      setSearchQuery("");
+                    }
+                  }}
+                />
+              </div>
+              <button 
+                className="shrink-0 cursor-pointer" 
+                aria-label="Search"
+                onClick={() => setIsSearchOpen(!isSearchOpen)}
+              >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z"

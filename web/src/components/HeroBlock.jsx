@@ -1,56 +1,107 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useLanguage } from '../contexts/LanguageContext';
+
+const SLIDES_VI = [
+  { src: "/image/gpt.png", alt: "Học bổng dành cho Tân Sinh Viên 2026" },
+  { src: "/image/gt2.png", alt: "Học bổng Tinh Hoa 2026" },
+];
+
+const SLIDES_EN = [
+  { src: "/image/gpt.png", alt: "Scholarship for Freshmen 2026" },
+  { src: "/image/gt2.png", alt: "Elite Scholarship 2026" },
+];
 
 const HeroBlock = () => {
-  const videoRef = useRef(null);
+  const { lang } = useLanguage();
+  const SLIDES = lang === 'VI' ? SLIDES_VI : SLIDES_EN;
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+  const intervalRef = useRef(null);
+
+  // Auto-advance only when visible
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.2 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true;
-      videoRef.current.play().catch((error) => console.log("Video auto-play failed", error));
+    if (isVisible) {
+      intervalRef.current = setInterval(() => {
+        setCurrentIndex((prev) => (prev + 1) % SLIDES.length);
+      }, 5000);
+    } else {
+      clearInterval(intervalRef.current);
     }
-  }, []);
+    return () => clearInterval(intervalRef.current);
+  }, [isVisible]);
+
+  const goTo = (index) => {
+    clearInterval(intervalRef.current);
+    setCurrentIndex(index);
+  };
 
   return (
     <>
       <div
-        className="relative -mt-3 lg:-mt-[10.4rem] flex items-center justify-center text-white aspect-[2/3] lg:aspect-video"
+        ref={sectionRef}
+        className="relative -mt-3 lg:-mt-[10.4rem] flex items-center justify-center text-white aspect-[2/3] lg:aspect-video overflow-hidden"
         data-hero="true"
       >
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover -z-10"
-          aria-hidden="true"
-        >
-          <source
-            src="https://vgs.edu.vn/api/media/file/VGS-Video%20For%20Website-9mb-New.mp4"
-            type="video/mp4"
+        {/* Slideshow images */}
+        {SLIDES.map((slide, i) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out"
+            style={{ opacity: i === currentIndex ? 1 : 0, zIndex: 0 }}
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
           />
-        </video>
-        <div className="absolute inset-0 bg-black/30 -z-[5]"></div>
-        <div className="container z-10 relative flex flex-col items-center justify-center text-center">
-          <div
-            className="w-4/5 max-w-xs sm:max-w-xl lg:max-w-3xl 3xl:max-w-6xl aos-init aos-animate"
-            data-aos="zoom-in"
-            ata-aos-duration="300"
-          >
-            <div className="payload-richtext max-w-none mx-auto prose md:prose-md lg:prose-lg xl:prose-xl mb-6 [&_h1]:font-vlg-display [&_h1]:text-[42px] [&_h1]:lg:text-[64px] [&_h1]:3xl:text-8xl [&_h1]:font-black [&_h1]:leading-snug [&_h1]:tracking-[-0.4px] [&_h1]:whitespace-pre-wrap animate-in fade-in zoom-in">
-              <h1>CHUẨN MỰC TOÀN CẦU TINH HOA THỰC TIỄN </h1>
-              <h1>
-                <strong> </strong>
-              </h1>
-            </div>
-          </div>
+        ))}
+
+        {/* Overlay gradient for text readability */}
+        <div className="absolute inset-0 bg-black/30" style={{ zIndex: 1 }} />
+
+        {/* Dot indicators */}
+        <div 
+          className="absolute left-1/2 -translate-x-1/2 z-20 flex gap-2"
+          style={{ bottom: "12%" }}
+        >
+          {SLIDES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              aria-label={`Slide ${i + 1}`}
+              className="transition-all duration-300"
+              style={{
+                width: i === currentIndex ? "24px" : "8px",
+                height: "8px",
+                borderRadius: "4px",
+                background: i === currentIndex ? "white" : "rgba(255,255,255,0.5)",
+                border: "none",
+                cursor: "pointer",
+                padding: 0,
+              }}
+            />
+          ))}
         </div>
-        <div className="">
+
+        {/* Scroll down indicator */}
+        <div 
+          className="absolute left-1/2 -translate-x-1/2 z-20"
+          style={{ bottom: "3%" }}
+        >
           <a
             onClick={(e) => e.preventDefault()}
             href="#section-our-statement"
             title="Click here to scroll down"
-            className="absolute bottom-16 xl:bottom-20 lg:scale-125 2xl:scale-150 left-1/2 -translate-x-1/2 z-20 animate-bounce cursor-pointer"
+            className="block lg:scale-125 2xl:scale-150 animate-bounce cursor-pointer"
           >
             <img
               alt="Scroll down indicator"
@@ -58,14 +109,15 @@ const HeroBlock = () => {
               width="32"
               height="32"
               decoding="async"
-              data-nimg="1"
               style={{ color: "transparent" }}
               src="https://vgs.edu.vn/icons/scroll-down.svg"
             />
           </a>
         </div>
+
+        {/* Bottom wave */}
         <div
-          className="absolute bottom-0 left-0 right-0 h-20 3xl:h-40  pointer-events-none z-[1]"
+          className="absolute bottom-0 left-0 right-0 h-20 3xl:h-40 pointer-events-none z-[1]"
           aria-hidden="true"
         >
           <svg

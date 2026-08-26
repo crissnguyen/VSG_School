@@ -1,117 +1,179 @@
-import React, { useEffect, useRef, useState } from "react";
-import { newsApi } from '../services/api';
+import React, { useEffect, useState } from "react";
+import { newsApi } from "../services/api";
+import { useLanguage } from '../contexts/LanguageContext';
 
 const NewsEventsBlock = ({ onNavigateNews }) => {
+  const { lang } = useLanguage();
   const [newsList, setNewsList] = useState([]);
 
   useEffect(() => {
-    newsApi.getAll().then(data => setNewsList(data)).catch(console.error);
+    newsApi.getAll().then((data) => setNewsList(data)).catch(console.error);
   }, []);
 
-  // Filter only published news, sort by newest, get latest 3
   const publishedNews = [...newsList]
-    .filter(n => n.status !== 'Draft')
+    .filter((n) => n.status !== "Draft")
     .sort((a, b) => b.id - a.id)
-    .slice(0, 3);
+    .slice(0, 5);
+
+  const featuredNews = publishedNews[0] || null;
+  const sideNews = publishedNews.slice(1, 5);
+
+  const handleOpenNews = (e) => {
+    e.preventDefault();
+    if (onNavigateNews) onNavigateNews();
+  };
 
   return (
-    <>
-      <section className="pt-5 pb-15" id="section-news-events">
-        <div className="container w-full mx-auto max-w-6xl! section-container flex flex-col gap-6 lg:gap-8 xl:gap-10">
-          <p className="font-vlg-sans font-normal text-[20px] leading-6 tracking-[0px] text-vgs-text-dark text-center">
-            TIN TỨC &amp; SỰ KIỆN
-          </p>
-          <div className="mx-auto flex flex-col lg:flex-row gap-8 items-center">
-            {publishedNews.map((news) => (
+    <section
+      className="bg-white"
+      id="section-news-events"
+      aria-label="Tin tức và Sự kiện nổi bật"
+      style={{ paddingTop: "60px", paddingBottom: "80px" }}
+    >
+      <div style={{ maxWidth: "1536px", margin: "0 auto", padding: "0 24px" }}>
+
+        {/* Header */}
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: "28px", paddingBottom: "16px", borderBottom: "1px solid #f0f0f0" }}>
+          <div>
+            <span style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#e31d33", display: "block", marginBottom: "4px" }}>
+              {lang === 'VI' ? 'Tin tức & Sự kiện' : 'News & Events'}
+            </span>
+            <h2 style={{ fontSize: "clamp(1.5rem, 3vw, 2.25rem)", fontWeight: 800, color: "#111827", lineHeight: 1.2, margin: 0 }}>
+              {lang === 'VI' ? 'Tin tức & Sự kiện nổi bật' : 'Featured News & Events'}
+            </h2>
+          </div>
+          <a
+            href="#"
+            onClick={handleOpenNews}
+            aria-label="Xem toàn bộ Tin tức & Sự kiện"
+            style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "13px", fontWeight: 700, color: "#111827", textDecoration: "none", whiteSpace: "nowrap", flexShrink: 0 }}
+            onMouseEnter={e => e.currentTarget.style.color = "#e31d33"}
+            onMouseLeave={e => e.currentTarget.style.color = "#111827"}
+          >
+            <span>{lang === 'VI' ? 'Xem toàn bộ' : 'View All'}</span>
+            <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "30px", height: "30px", borderRadius: "8px", background: "#e31d33", color: "white", flexShrink: 0 }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        {/* Main Grid */}
+        {featuredNews ? (
+          <div style={{ display: "flex", gap: "32px", alignItems: "flex-start" }}>
+
+            {/* Left: Featured (60%) */}
+            <div style={{ flex: "0 0 58%", minWidth: 0 }}>
               <a
-                key={news.id}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (onNavigateNews) onNavigateNews();
-                }}
                 href="#"
-                className="group flex flex-col gap-2 items-start overflow-hidden relative w-full lg:w-[320px] shrink-0"
+                onClick={handleOpenNews}
+                style={{ display: "block", textDecoration: "none" }}
               >
-                <div className="absolute left-0 top-0 w-[27px] h-[41px] z-10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)]">
-                  <div className="-scale-y-100 flex-none">
-                    <svg
-                      className="block w-[27px] h-[41px]"
-                      viewBox="0 0 27 41"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path d="M0 41H27L0 0V41Z" className="fill-vgs-red" />
-                    </svg>
-                  </div>
-                </div>
-                <div className="relative w-full aspect-[320/215] overflow-hidden bg-gray-100 flex items-center justify-center">
-                  <div>
-                    {news.thumbnail ? (
-                      <picture className="">
-                        <img
-                          alt={news.title}
-                          loading="lazy"
-                          decoding="async"
-                          className="object-cover w-full h-full"
-                          src={news.thumbnail}
-                        />
-                      </picture>
-                    ) : (
-                      <span className="text-gray-400 font-medium">No Image</span>
-                    )}
-                  </div>
-                </div>
-                <div className="flex flex-col gap-4 w-full">
-                  <p 
-                    className="font-vlg-sans text-[20px] leading-6 tracking-[0px] transition-colors duration-300 w-full line-clamp-2"
-                    style={{
-                      color: news.titleColor || '#000',
-                      fontWeight: news.titleStyle?.bold ? 'bold' : '500',
-                      fontStyle: news.titleStyle?.italic ? 'italic' : 'normal',
-                      textTransform: news.titleStyle?.uppercase ? 'uppercase' : 'none'
-                    }}
-                  >
-                    {news.title}
-                  </p>
-                  <div className="flex items-center w-full">
-                    <div className="flex gap-1 items-center flex-wrap">
-                      <span className="bg-vgs-bg-gray flex items-center justify-center text-vgs-text-dark font-vlg-grotesk font-medium text-[10px] min-h-[18px] tracking-[0px] px-2 py-1 rounded-xs">
-                        {news.category || 'Tuyển sinh'}
-                      </span>
+                {/* Featured Image */}
+                <div style={{ width: "100%", aspectRatio: "16/9", overflow: "hidden", borderRadius: "16px", background: "#f3f4f6", boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+                  {featuredNews.thumbnail ? (
+                    <img
+                      src={featuredNews.thumbnail}
+                      alt={featuredNews.title}
+                      loading="lazy"
+                      style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.5s ease" }}
+                      onMouseEnter={e => e.currentTarget.style.transform = "scale(1.04)"}
+                      onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+                    />
+                  ) : (
+                    <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "#9ca3af", fontSize: "13px" }}>
+                      {lang === 'VI' ? 'Không có ảnh đại diện' : 'No thumbnail available'}
                     </div>
-                    <span className="ml-auto flex items-center justify-center text-vgs-text-dark font-vlg-grotesk font-medium text-[10px] leading-3 tracking-[0px] px-2 pt-[2px] pb-1 rounded-sm shrink-0">
-                      {news.date}
+                  )}
+                </div>
+
+                {/* Featured Content */}
+                <div style={{ padding: "14px 4px 4px" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#e31d33" }}>
+                      {featuredNews.category || (lang === 'VI' ? "TUYỂN SINH" : "ADMISSIONS")}
                     </span>
+                    <span style={{ color: "#d1d5db", fontSize: "12px" }}>•</span>
+                    <time style={{ fontSize: "11px", color: "#6b7280", fontWeight: 500 }}>
+                      {featuredNews.date || "2026"}
+                    </time>
                   </div>
+                  <h3 style={{ fontSize: "clamp(1.25rem, 2vw, 1.75rem)", fontWeight: 700, color: "#111827", lineHeight: 1.35, margin: 0, transition: "color 0.25s" }}
+                    onMouseEnter={e => e.currentTarget.style.color = "#e31d33"}
+                    onMouseLeave={e => e.currentTarget.style.color = "#111827"}
+                  >
+                    {featuredNews.title}
+                  </h3>
                 </div>
               </a>
-            ))}
+            </div>
+
+            {/* Right: Side News List (42%) */}
+            <div style={{ flex: "0 0 42%", minWidth: 0, display: "flex", flexDirection: "column" }}>
+              {sideNews.map((news, index) => (
+                <div
+                  key={news.id || index}
+                  style={{
+                    borderTop: index === 0 ? "none" : "1px solid #f3f4f6",
+                    padding: index === 0 ? "0 0 14px" : "14px 0",
+                  }}
+                >
+                  <a
+                    href="#"
+                    onClick={handleOpenNews}
+                    style={{ display: "flex", gap: "14px", alignItems: "center", textDecoration: "none" }}
+                  >
+                    {/* Thumbnail */}
+                    <div style={{ width: "180px", aspectRatio: "4/3", borderRadius: "10px", overflow: "hidden", background: "#f3f4f6", flexShrink: 0, boxShadow: "0 1px 3px rgba(0,0,0,0.06)" }}>
+                      {news.thumbnail ? (
+                        <img
+                          src={news.thumbnail}
+                          alt={news.title}
+                          loading="lazy"
+                          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", transition: "transform 0.4s ease" }}
+                          onMouseEnter={e => e.currentTarget.style.transform = "scale(1.06)"}
+                          onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+                        />
+                      ) : (
+                        <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "#9ca3af", fontSize: "11px" }}>
+                          {lang === 'VI' ? 'Ảnh' : 'Image'}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Text */}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "4px", flexWrap: "wrap" }}>
+                        <span style={{ fontSize: "10px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", color: "#e31d33" }}>
+                          {news.category || (lang === 'VI' ? "TUYỂN SINH" : "ADMISSIONS")}
+                        </span>
+                        <span style={{ color: "#d1d5db", fontSize: "10px" }}>•</span>
+                        <time style={{ fontSize: "10px", color: "#9ca3af", fontWeight: 500 }}>
+                          {news.date || "2026"}
+                        </time>
+                      </div>
+                      <h4
+                        style={{ fontSize: "15px", fontWeight: 700, color: "#111827", lineHeight: 1.4, margin: 0, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", transition: "color 0.25s" }}
+                        onMouseEnter={e => e.currentTarget.style.color = "#e31d33"}
+                        onMouseLeave={e => e.currentTarget.style.color = "#111827"}
+                      >
+                        {news.title}
+                      </h4>
+                    </div>
+                  </a>
+                </div>
+              ))}
+            </div>
+
           </div>
-          <div data-aos="zoom-in" className="w-auto mx-auto">
-            <a
-              onClick={(e) => e.preventDefault()}
-              href="https://vgs.edu.vn/vi/tin-tuc-vgs"
-              className="group/btn relative flex items-center justify-center min-w-20 px-4 h-10 rounded-sm overflow-hidden border transition-colors duration-300 border-vgs-red"
-            >
-              <span
-                className="absolute inset-x-[-1px] h-[107px] -top-[108px] transition-[top] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] group-hover/btn:-top-px pointer-events-none"
-                aria-hidden="true"
-              >
-                <img
-                  src="https://vgs.edu.vn/fields-btn-wave.svg"
-                  alt=""
-                  className="w-full h-full"
-                  draggable="false"
-                />
-              </span>
-              <span className="relative px-4 py-1 whitespace-nowrap font-vlg-grotesk text-base font-semibold leading-none tracking-[-0.18px] transition-colors duration-300 text-center h-full flex items-center justify-center text-vgs-red group-hover/btn:text-white">
-                Xem thêm
-              </span>
-            </a>
+        ) : (
+          <div style={{ border: "1px dashed #e5e7eb", borderRadius: "12px", padding: "48px", textAlign: "center", color: "#9ca3af", fontSize: "13px" }}>
+            {lang === 'VI' ? 'Chưa có bài viết nào để hiển thị.' : 'No articles to display.'}
           </div>
-        </div>
-      </section>
-    </>
+        )}
+      </div>
+    </section>
   );
 };
 

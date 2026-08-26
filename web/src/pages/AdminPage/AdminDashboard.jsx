@@ -7,10 +7,12 @@ import {
   PieChart, Pie, Cell, AreaChart, Area
 } from 'recharts';
 import { dashboardApi, candidatesApi } from '../../services/api';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const CHART_PALETTE = ['#e5002a', '#0ea5e9', '#10b981', '#fbbf24', '#a855f7', '#8b5cf6'];
 
 export default function AdminDashboard() {
+  const { t } = useLanguage();
   const [stats, setStats] = useState(null);
   const [candidates, setCandidates] = useState([]);
 
@@ -45,8 +47,8 @@ export default function AdminDashboard() {
     <div className="max-w-7xl mx-auto w-full">
         
         <header className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900">Hệ thống quản trị và thống kê Tuyển Sinh VGS</h2>
-          <p className="text-gray-500 mt-1 text-sm lg:text-base font-vlg-grotesk">Giám sát thời gian thực quá trình đăng ký nhập học và nộp hồ sơ của học sinh.</p>
+          <h2 className="text-2xl font-bold text-gray-900">{t('admin.title')}</h2>
+          <p className="text-gray-500 mt-1 text-sm lg:text-base font-vlg-grotesk">{t('admin.subtitle')}</p>
         </header>
 
         {/* Grid of Key Metrics Cards */}
@@ -57,8 +59,8 @@ export default function AdminDashboard() {
               <UserCheck size={24} />
             </div>
             <div>
-              <span className="text-xs font-medium text-gray-500 font-vlg-grotesk uppercase tracking-wider">Hồ sơ trúng tuyển</span>
-              <h3 className="text-2xl font-bold text-gray-900 mt-1">{stats?.approvedCandidates ?? '—'} <span className="text-sm font-normal text-gray-500">HS</span></h3>
+              <span className="text-xs font-medium text-gray-500 font-vlg-grotesk uppercase tracking-wider">{t('admin.approved')}</span>
+              <h3 className="text-2xl font-bold text-gray-900 mt-1">{stats?.approvedCandidates ?? '—'} <span className="text-sm font-normal text-gray-500">{t('admin.hs')}</span></h3>
             </div>
           </div>
 
@@ -67,8 +69,8 @@ export default function AdminDashboard() {
               <ShieldAlert size={24} />
             </div>
             <div>
-              <span className="text-xs font-medium text-gray-500 font-vlg-grotesk uppercase tracking-wider">Hồ sơ chờ duyệt</span>
-              <h3 className="text-2xl font-bold text-gray-900 mt-1">{stats?.pendingCandidates ?? '—'} <span className="text-sm font-normal text-gray-500">Hồ sơ</span></h3>
+              <span className="text-xs font-medium text-gray-500 font-vlg-grotesk uppercase tracking-wider">{t('admin.waiting')}</span>
+              <h3 className="text-2xl font-bold text-gray-900 mt-1">{stats?.pendingCandidates ?? '—'} <span className="text-sm font-normal text-gray-500">{t('admin.hs')}</span></h3>
             </div>
           </div>
 
